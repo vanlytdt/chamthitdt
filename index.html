@@ -111,7 +111,7 @@
 .paper998{overflow:auto;max-height:78vh;margin-top:10px;border:1px solid #cddae3}
 @media(max-width:640px){#lookup99 #form99{display:flex;flex-direction:column;align-items:stretch}.scan998{padding:6px}#out99 td,#out99 th{padding:6px}}
 #form99 label:first-child{grid-area:1/1}#exam99{grid-area:2/1}#sbd99{grid-area:2/2}#form99 button{grid-area:2/3}
-</style></head><body><header><div><h1>TDT OMR · V0.4</h1><small>TRƯỜNG THPT TÔN ĐỨC THẮNG · chamthitdt.com</small></div><div id="identity" hidden><span id="who"></span> <button class="secondary" id="logout">Đăng xuất</button></div></header><main><section id="login" class="card login"><details id="lookup99"><summary>Tra cứu điểm thi</summary><form id="form99"><label for="exam99">Kỳ thi</label><select id="exam99" required></select><label for="sbd99">Số báo danh</label><input id="sbd99" required maxlength="8" autocomplete="off" inputmode="numeric" placeholder="Nhập 8 chữ số"><button type="submit">Tra cứu</button></form><p role="status" id="message99"></p><div id="out99"></div></details><h2>Đăng nhập hệ thống</h2><p class="muted">Tài khoản do nhà trường cấp.</p><form id="loginForm"><label for="email">Tên đăng nhập (email)</label><input id="email" type="email" autocomplete="username" required><label for="password">Mật khẩu</label><input id="password" type="password" autocomplete="current-password" required><button class="full" id="signIn">Đăng nhập</button></form><p id="loginMsg" class="err" role="status"></p></section><section id="app" hidden><details id="team93" hidden class="card"><summary style="cursor:pointer;color:#135e82;font-weight:bold;font-size:19px">Chấm chung · Phiếu trên máy chủ</summary>
+</style></head><body><header><div><h1>TDT OMR · V0.5</h1><small>TRƯỜNG THPT TÔN ĐỨC THẮNG · chamthitdt.com</small></div><div id="identity" hidden><span id="who"></span> <button class="secondary" id="logout">Đăng xuất</button></div></header><main><section id="login" class="card login"><details id="lookup99"><summary>Tra cứu điểm thi</summary><form id="form99"><label for="exam99">Kỳ thi</label><select id="exam99" required></select><label for="sbd99">Số báo danh</label><input id="sbd99" required maxlength="8" autocomplete="off" inputmode="numeric" placeholder="Nhập 8 chữ số"><button type="submit">Tra cứu</button></form><p role="status" id="message99"></p><div id="out99"></div></details><h2>Đăng nhập hệ thống</h2><p class="muted">Tài khoản do nhà trường cấp.</p><form id="loginForm"><label for="email">Tên đăng nhập (email)</label><input id="email" type="email" autocomplete="username" required><label for="password">Mật khẩu</label><input id="password" type="password" autocomplete="current-password" required><button class="full" id="signIn">Đăng nhập</button></form><p id="loginMsg" class="err" role="status"></p></section><section id="app" hidden><details id="team93" hidden class="card"><summary style="cursor:pointer;color:#135e82;font-weight:bold;font-size:19px">Chấm chung · Phiếu trên máy chủ</summary>
 <div class="row"><select id="subject93" aria-label="Môn được phân công"></select><button type="button" id="refresh93">Tải lại</button></div>
 <div id="tools93"></div><p role="status" id="note93"></p><div id="body93"></div><div id="edit93"></div></details>
 <div class="card" id="connectionCard"><h2>Tổng quan kết nối</h2><p id="connection" role="status"></p><p class="warn">Bản thử nghiệm: Admin có thể quản lý kỳ thi, môn và phòng trên đám mây. Các chức năng chấm thi vẫn đang thử nghiệm. Chưa nhập dữ liệu học sinh thật. Công cụ OMR cũ chạy cách ly, không đồng bộ dữ liệu lên Supabase.</p><button id="refresh" class="secondary">Làm mới dữ liệu</button></div><section class="card" id="examHome" hidden><div id="examListTop"><h2>Quản lý kỳ thi</h2><div><button class="secondary" id="globalSubjects" type="button">Danh mục môn học</button> <button id="newExam" type="button" style="background:#238347">＋ Tạo kỳ thi</button></div></div><section hidden id="driveCard" class="card"><h3>Lưu trữ Google Drive</h3><p>Vào Chấm bài để bật lưu ảnh thử theo môn.</p><button id="driveStart" type="button">Kết nối Google Drive</button> <button id="driveCheck" class="secondary" type="button">Kiểm tra kết nối</button><p id="driveMsg" role="status"></p></section><form id="examCreate" hidden><h3>Tạo kỳ thi mới</h3><label for="newExamName">Tên kỳ thi</label><input id="newExamName" maxlength="180" required placeholder="Kiểm tra cuối HKI"><label for="newExamYear">Năm học</label><input id="newExamYear" value="2026-2027" pattern="[0-9]{4}-[0-9]{4}" required><fieldset><legend>Chọn khối để tạo riêng từng kỳ thi (tùy chọn)</legend><label><input type="checkbox" value="10" name="newGrade"> Khối 10</label><label><input type="checkbox" value="11" name="newGrade"> Khối 11</label><label><input type="checkbox" value="12" name="newGrade"> Khối 12</label><p class="muted">Không chọn khối: tạo một kỳ thi chung. Khi chọn nhiều khối, mỗi khối được lưu riêng.</p></fieldset><button id="newExamSave">Tạo kỳ thi</button> <button class="secondary" type="button" id="newExamCancel">Hủy</button></form><div id="examListFilter"><div><label for="examSearch">Tìm kỳ thi</label><input id="examSearch" placeholder="Tên kỳ thi"></div><div><label for="examYearFilter">Năm học</label><select id="examYearFilter"></select></div><div><label for="examGradeFilter">Khối</label><select id="examGradeFilter"><option value="">Tất cả khối</option><option value="10">Khối 10</option><option value="11">Khối 11</option><option value="12">Khối 12</option></select></div><div><label for="examArchiveFilter">Trạng thái</label><select id="examArchiveFilter"><option value="active">Đang quản lý</option><option value="archived">Đã lưu trữ</option><option value="all">Tất cả</option></select></div></div><p id="examHomeMsg" role="status"></p><div id="examCards"></div></section>
@@ -1969,7 +1969,7 @@ async function refresh916(){
  info93={...info,write:info93.write};rows93=rows;draw93();$('body93').lastElementChild.scrollTop=top
  }
  if($('note93').textContent.startsWith('Chưa làm mới'))note93('')
- }catch(e){if(n===ticket93){info93=null;rows93=[];$('body93').replaceChildren();$('tools93').replaceChildren();note93('Chưa tải được Chấm chung. '+e.message)}}
+ }catch(e){if(n===ticket93){info93=null;rows93=[];$('body93').replaceChildren();$('tools93').replaceChildren();note93('Chưa tải được Chấm chung. '+e.message);if(typeof cloudStatus05!=='undefined'&&cloudActive04())cloudStatus05.textContent='Lỗi đọc Supabase: '+e.message;}}
  finally{pending916=false}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh916()})
@@ -2164,21 +2164,38 @@ recovery03.append(el('summary','Phiếu tạm trên máy · kiểm tra / khôi p
 local03.before(recovery03);recovery03.append(local03);
 const render03=renderWorkspace;
 renderWorkspace=function(){render03();const active=workspaceTab==='papers'&&!!workspaceSubject&&!$('paperList').hidden&&scopedSubjects().some(x=>x.id===workspaceSubject&&x.assessment_mode!=='essay');recovery03.hidden=!active||profile?.role!=='admin';if(active){if(shared916.dataset.bound!==workspaceSubject)mount916();shared916.hidden=false;shared916.open=true;}else recovery03.open=false;};
-$('gradePick').addEventListener('click',()=>{recovery03.open=true});
+
 local03.querySelector('h3').textContent='Phiếu tạm · nhận dạng và khôi phục';
 const localWarning03=local03.querySelector('.warn');if(localWarning03)localWarning03.textContent='Đây là dữ liệu tạm trên máy, không phải danh sách bài thi chính thức. Kiểm tra kết quả nhận dạng và giữ phiếu tạm cho đến khi máy chủ xác nhận. Bộ đọc OMR vẫn cần kiểm định trước khi dùng cho kỳ thi thật.';
 
-// V0.4: separate the authoritative list from the recovery view.
+// V0.5: one visible authoritative list; recovery is explicitly separate.
 function cloudActive04(){return !!profile&&workspaceTab==='papers'&&!!workspaceSubject&&!$('paperList').hidden&&scopedSubjects().some(x=>x.id===workspaceSubject&&x.assessment_mode!=='essay')}
-async function reloadCloud04(){if(!cloudActive04())return;const sid=workspaceSubject;if(shared916.dataset.bound!==sid||id93!==sid){mount916();return;}await load93();}
-const cloudRender04=renderWorkspace;
-renderWorkspace=function(){cloudRender04();if(!cloudActive04())return;const host=$('paperList');host.querySelector('.subjectHead').after(shared916);shared916.hidden=false;shared916.open=true;recovery03.open=false;for(const id of ['paperSummary','paperCount','paperTable','paperNotice'])$(id).style.display='none';host.querySelector('.paperFilters').style.display='none';$('paperExport').style.display='none';$('exportPanel').hidden=true;};
-const cloudRenderBase04=renderWorkspace;
-renderWorkspace=function(){for(const id of ['paperSummary','paperCount','paperTable','paperNotice','paperExport'])$(id).style.removeProperty('display');$('paperList').querySelector('.paperFilters').style.removeProperty('display');cloudRenderBase04();};
-$('paperReload').onclick=async()=>{if(cloudActive04()){await reloadCloud04();}else await loadPapers();};
+const cloudStatus05=el('p','Chưa đọc dữ liệu Supabase.');cloudStatus05.id='cloudStatus05';cloudStatus05.setAttribute('role','status');
+const cloudHeading05=el('h2','Danh sách bài thi chính thức · Supabase');
+const cloudBox05=el('section',undefined,'card');cloudBox05.id='cloudBox05';cloudBox05.hidden=true;
+cloudBox05.append(cloudHeading05,cloudStatus05);$('paperList').querySelector('.subjectHead').after(cloudBox05);
+function mountCloud05(){
+ if(!cloudActive04())return false;
+ const sid=workspaceSubject;cloudBox05.hidden=false;cloudBox05.append(shared916);shared916.hidden=false;shared916.open=true;
+ shared916.dataset.bound=sid;$('subject93').hidden=true;
+ shared916.querySelector('summary').textContent='Bảng bài thi và điểm trên máy chủ';
+ if($('subject93').value!==sid){options('subject93',[[sid,text916(sid)]]);$('subject93').value=sid;}
+ return true;
+}
+async function reloadCloud04(){if(!mountCloud05())return;await load93();}
+const baseLoad05=load93;
+load93=async function(){const sid=$('subject93').value;if(cloudActive04())cloudStatus05.textContent='Đang đọc Supabase…';try{await baseLoad05();}catch(e){if(sid===workspaceSubject)cloudStatus05.textContent='Lỗi đọc Supabase: '+e.message;throw e;}if(sid===workspaceSubject&&cloudActive04()){cloudStatus05.textContent=info93?'Supabase đã trả về '+rows93.length+' bài · '+new Date().toLocaleTimeString('vi-VN'):'Không đọc được danh sách chính thức. '+$('note93').textContent;}};
+const baseRender05=renderWorkspace;
+renderWorkspace=function(){
+ for(const id of ['paperSummary','paperCount','paperTable','paperNotice','paperExport'])$(id).style.removeProperty('display');$('paperList').querySelector('.paperFilters').style.removeProperty('display');
+ cloudBox05.hidden=true;baseRender05();if(!mountCloud05())return;
+ for(const id of ['paperSummary','paperCount','paperTable','paperNotice','paperExport'])$(id).style.display='none';$('paperList').querySelector('.paperFilters').style.display='none';$('exportPanel').hidden=true;
+ recovery03.open=false;recovery03.querySelector('summary').textContent='Khôi phục phiếu tạm (không phải danh sách chính thức)';
+ if(id93!==workspaceSubject||!info93)reloadCloud04().catch(e=>{cloudStatus05.textContent='Lỗi đọc Supabase: '+e.message;});
+};
+$('paperReload').onclick=()=>cloudActive04()?reloadCloud04().catch(e=>{cloudStatus05.textContent=e.message;}):loadPapers();
 $('refresh93').textContent='Làm mới từ Supabase';
-const cloudDraw04=draw93;
-draw93=function(){cloudDraw04();const p=$('body93').firstElementChild;if(p)p.textContent='Supabase · '+p.textContent+' · Cập nhật '+new Date().toLocaleTimeString('vi-VN');};
-
+const cloudDraw05=draw93;draw93=function(){cloudDraw05();if(cloudActive04())cloudStatus05.textContent='Supabase · '+rows93.length+' bài · Cập nhật '+new Date().toLocaleTimeString('vi-VN');};
+const autoBase05=auto919;auto919=async function(scope,subject){await autoBase05(scope,subject);if(cloudActive04()&&workspaceSubject===subject&&!$('edit93').childElementCount)await reloadCloud04();};
 (async()=>{try{if(!window.supabase)throw Error('Không tải được thư viện Supabase. Kiểm tra Internet.');client=window.supabase.createClient(URL_PROJECT,PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){++epoch;clear()}});const data=await checked(client.auth.getSession());if(data.session&&invite94&&!data.session.user.user_metadata?.setup99){await client.auth.signOut({scope:'local'});$('email').value=data.session.user.email;text('loginMsg','Đã xác nhận email. Đăng nhập bằng mật khẩu tạm được cấp.')}else if(data.session)await activate(data.session)}catch(e){text('loginMsg',e.message);$('signIn').disabled=true}})();
 </script></body></html>
