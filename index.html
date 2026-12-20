@@ -1979,9 +1979,9 @@ async function load93(){
  if(info.owner&&info.closed&&!report08)tools.append(button93('Mở khóa chấm thi',async()=>{
  const st=await checked(client.rpc('tdt_publish99',{s:sid,cmd:'status',arg:{}}))
  if(id93!==sid)return
- if(st.published)throw Error('Hãy hủy công bố điểm trước khi mở khóa.')
+ if(st.published){alert('Môn đã công bố. Vào Công bố điểm → Hủy công bố, rồi mở khóa chấm để nạp thêm file.');return}
  if(!confirm('Mở khóa để nạp thêm và chấm tiếp? Các điểm đã lưu được giữ nguyên.'))return
- await unlock08(sid,st);if(id93===sid)await load93()
+ await unlock08(sid,st);if(id93===sid){await load93();if(id93===sid&&info93&&!info93.closed)note93('Đã mở khóa. Bấm Tải ảnh scan phiếu trắc nghiệm để nạp thêm file.')}
  }))
  const search=el('input');search.id='find93';search.placeholder='Tìm SBD, tên, lớp hoặc phòng'
  const filter=el('select');filter.id='filter93';tools.append(search,filter)
@@ -1995,7 +1995,31 @@ async function load93(){
  if(info.owner&&!report08&&!compact09()){const status=el('p','Nguồn ảnh: Google Drive · Đang kiểm tra danh mục kho…');tools.prepend(status);(async()=>{try{const found=new Set();for(let offset=0;;offset+=100){const result=await driveCall({action:'list92',subject:sid,offset});if(n!==ticket93)return;const items=result.items;if(!Array.isArray(items))throw Error('Không đọc được danh mục');for(const item of items)found.add(item.digest);if(items.length<100)break;}const count=rows.filter(r=>found.has(r.hash)).length;status.textContent='Google Drive: '+count+'/'+rows.length+' bài có trong danh mục kho (chưa kiểm tra nội dung từng ảnh).';}catch(e){status.textContent='Google Drive: chưa xác minh danh mục · '+e.message;}})();}
 }
 function problem93(r){
- return [r.dup?'Trùng SBD':'',!info93.roster[r.sbd]?'Lỗi SBD':'',!info93.keys.some(k=>k.code===r.code)?'Lỗi mã đề':'',r.error,...(r.issues||[])].filter(Boolean).join(' · ')||(r.score==null?'Chưa chấm':'Đã chấm')
+ const messages=[r.dup?'Trùng SBD '+r.sbd:'',!info93.roster[r.sbd]?'Lỗi SBD · Không khớp danh sách':'',!info93.keys.some(k=>k.code===r.code)?'Lỗi mã đề · '+(r.code||'chưa rõ'):'',r.error]
+ for(const x of r.issues||[]){
+ const m=String(x).match(/^(III|II|I)\.(\d+)([a-d]?)(.*)$/i)
+ if(!m){messages.push(x);continue}
+ const tail=m[4].trim()
+ messages.push('Phần '+m[1]+' · Câu '+m[2]+m[3]+(tail?' '+tail:'')+(!tail||/^cột \d+$/i.test(tail)?' — Tô mờ, cần đối chiếu':''))
+ }
+ return [...new Set(messages.filter(Boolean))].join('\n')||(r.score==null?'Chưa chấm':'Đã chấm')
+}
+function auditText09(e){
+ const date=new Date(e.at),time=isNaN(date)?'Chưa rõ giờ':date.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour12:false})
+ const kind=({sbd:'Sửa SBD',save:'Lưu bài',auto:'Chấm tự động',regrade:'Cập nhật đáp án'})[e.value?.method]||'Cập nhật'
+ return [kind,e.by||'Chưa rõ người thực hiện',time].join(' · ')
+}
+function audit09(entries){
+ const hist=el('details'),rows=Array.isArray(entries)?entries:[]
+ if(!rows.length)return el('span')
+ const last=rows.find(e=>e.value?.method!=='auto')||rows[0]
+ hist.append(el('summary',auditText09(last)))
+ hist.style='font-size:13px;color:#245577;text-align:left;white-space:normal;cursor:pointer'
+ for(const e of rows){
+ const v=e.value||{}
+ hist.append(el('div',auditText09(e)+(v.method==='sbd'?' · '+v.old+' → '+v.sbd:'')+(v.code?' · Đề '+v.code:'')+(v.score!=null?' · '+scoreText911(v.score)+' điểm':'')))
+ }
+ return hist
 }
 const renderTable08=table;
 const fold93=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
@@ -2065,6 +2089,7 @@ function draw93(){
  for(const r of shown.slice(0,shown.length)){
  const tr=body.insertRow(),p=info93.roster[r.sbd]
  for(const x of [r.sbd,p?.name,p?.class,p?.room,r.code,...(totals?details08(r).map(v=>typeof v==='string'?v:scoreText911(v)):[scoreText911(r.score)]),problem93(r)])tr.insertCell().textContent=x??''
+ tr.lastElementChild.style.whiteSpace='pre-line'
  tr.insertCell().append(button93(info93.write?'Chấm tay':'Xem',()=>edit93(r.hash)))
  }
 }
@@ -2140,16 +2165,37 @@ async function edit93(hash,recognize=false,queue09=[]){
  const form=el('div',null,'v03edit'),sbLabel=el('label','Số báo danh (8 số)'),coLabel=el('label','Mã đề (4 số)')
  sbLabel.append(sbd);coLabel.append(code);form.append(sbLabel,coLabel)
  right.append(el('h3','Thông tin và đáp án chuẩn'),form,name,conflict)
- if(error07(current))right.append(el('p',problem93(current),'warn'))
+ const strip=el('section')
+ strip.style='padding:8px 10px;border-left:4px solid #216390;background:#eff6fb;white-space:pre-line;margin:6px 0'
+ strip.append(el('strong','Trạng thái · '+(r.sbd||'Chưa rõ SBD')),audit09(r.history))
+ if(error07(current)||current.score==null)strip.append(el('div',problem93(current),'err'))
+ right.prepend(strip)
  right.addEventListener('input',e=>{if(e.target!==search)dirty=true})
+ const duplicateWarning=id=>busyId(id)?'Trùng SBD '+id+'. Giữ tất cả phiếu và mở phiếu còn lại để xử lý. Chưa được công bố khi còn trùng.\n':''
+ async function after18(id,full){
+ const dupBefore=busyId(id),oldGroup=rows93.filter(x=>x.sbd===saved09&&x.hash!==hash)
+ await load93()
+ if(id93!==sid||!info93)return
+ const others=rows93.filter(x=>x.hash!==hash&&x.sbd===id)
+ const targets=others.length?others:oldGroup.length>1?rows93.filter(x=>x.sbd===saved09&&x.dup):[]
+ if(targets.length){
+ const next=targets[0]
+ try{await edit93(next.hash,false,targets.slice(1).map(x=>x.hash))
+ if(id93===sid&&$('edit93').querySelector('dialog'))$('edit93').querySelector('dialog').prepend(el('strong','Đã lưu phiếu '+hash.slice(0,10)+' · Đang mở phiếu trùng '+next.hash.slice(0,10)+' · SBD '+next.sbd,'err'))
+ }catch(e){note93('Đã lưu. Không mở được ảnh tiếp theo. '+e.message+' Chọn Trùng SBD để mở lại.')}
+ return
+ }
+ note93(full?'Đã lưu và tính lại điểm.':'Đã lưu SBD '+id+'. Giữ nguyên mã đề, câu trả lời và điểm TN.')
+ if(full&&!dupBefore)await next09()
+ }
  const only=action('Chỉ lưu SBD',async()=>{
  const id=sbd.value.trim(),who=info93.roster[id]
  if(n!==ticket93||!who||id===saved09)return
- if(!confirm('Chỉ lưu SBD '+(saved09||'trống')+' → '+id+' · '+who.name+'? Các sửa đổi khác trên màn hình chưa được lưu. Điểm thành phần được tra theo SBD.'))return
+ if(!confirm(duplicateWarning(id)+'Chỉ lưu SBD '+(saved09||'trống')+' → '+id+' · '+who.name+'? Các sửa đổi khác trên màn hình chưa được lưu. Điểm thành phần được tra theo SBD.'))return
  only.disabled=true
  try{
- await checked(client.rpc('tdt_fix09',{s:sid,h:hash,v:r.rev,new_id:id}))
- if(n===ticket93){await load93();note93('Đã lưu SBD '+id+'. Giữ nguyên mã đề, câu trả lời và điểm TN.')}
+ await checked(client.rpc(busyId(id)?'tdt_duplicate18':'tdt_fix09',{s:sid,h:hash,v:r.rev,new_id:id}))
+ if(n===ticket93)await after18(id,false)
  }catch(e){name.textContent=e.message;only.disabled=false}
  },'green')
  const busyId=id=>rows93.some(x=>x.hash!==hash&&x.sbd===id)
@@ -2157,12 +2203,12 @@ async function edit93(hash,recognize=false,queue09=[]){
  name.textContent=p?[p.name,p.class,p.room,dup?'Đã có phiếu':id!==saved09?'Chưa lưu':''].filter(Boolean).join(' · '):'SBD không có trong danh sách môn.'
  conflict.replaceChildren()
  if(dup){
- conflict.append(el('strong','Trùng SBD '+id+' · Đối chiếu họ tên trên từng phiếu trước khi sửa.'))
+ conflict.append(el('strong','Trùng SBD '+id+' · Kiểm tra họ tên. Lưu SBD này để mở tiếp phiếu trùng.'))
  for(const other of rows93.filter(x=>x.hash!==hash&&x.sbd===id)){
  const line=el('div');line.append(el('span','Phiếu '+other.hash.slice(0,10)+' · Mã đề '+(other.code||'—')+' '),button93('Mở phiếu trùng',()=>move(other.hash)));conflict.append(line)
  }
  }
- only.disabled=!p||dup||id===saved09;name.className=dup||!p?'err':'muted'}
+ only.disabled=!p||id===saved09;name.className=dup||!p?'err':'muted'}
  sbd.oninput()
  const unmatched=el('input');unmatched.type='checkbox';unmatched.style='width:auto'
  const lbl=el('label');lbl.append(unmatched,document.createTextNode(' Chỉ hiện SBD chưa có phiếu'))
@@ -2205,7 +2251,7 @@ input.oninput=()=>{if(part===2&&input.value.toUpperCase()==='D')input.value='Đ'
  const save=button93('Lưu và tính lại điểm',async()=>{
  if(n!==ticket93)return
  const ans={p1:[],p2:[],p3:[]},id=sbd.value.trim()
- if(!info93.roster[id]||busyId(id)){right.scrollTop=0;return alert('Đối chiếu SBD. Nếu bị trùng, chọn Mở phiếu trùng để kiểm tra phiếu kia trước khi lưu.')}
+ if(!info93.roster[id]){right.scrollTop=0;return alert('SBD chưa khớp danh sách môn.')}
  if(!info93.keys.some(k=>k.code===code.value))return alert('Kiểm tra mã đề.')
  for(const f of cells){
  const v=value84(f)
@@ -2213,11 +2259,11 @@ input.oninput=()=>{if(part===2&&input.value.toUpperCase()==='D')input.value='Đ'
  f.readout.parentElement.scrollIntoView({block:'center'});return alert(f.tag+' · Chọn Sửa và nhập đáp án hợp lệ hoặc '+(f.required?'Không cho điểm.':'Giữ trống.'))}
  if(f.j==null)ans['p'+f.part][f.i]=v;else (ans.p2[f.i]??=[])[f.j]=v
  }
- if(!confirm(info93.roster[id].name+' · '+id+' · Mã đề '+code.value+'\nĐã đối chiếu toàn bộ thông tin và đáp án trên phiếu?'))return
+ if(!confirm(duplicateWarning(id)+info93.roster[id].name+' · '+id+' · Mã đề '+code.value+'\nĐã đối chiếu toàn bộ thông tin và đáp án trên phiếu?'))return
  try{
  await rpc93('save',{hash,key_rev:info93.key_rev,rev:r.rev,sbd:id,code:code.value,ans},sid)
  if(n!==ticket93)return
- await load93();note93('Đã lưu và tính lại điểm.');$('note93').scrollIntoView();await next09()
+ await after18(id,true)
  }catch(e){message.textContent=e.message;message.scrollIntoView()}
  })
  save.className='green';bar.insertBefore(save,bar.lastElementChild)
@@ -2228,7 +2274,7 @@ input.oninput=()=>{if(part===2&&input.value.toUpperCase()==='D')input.value='Đ'
  right.append(memo,button93('Lưu nhận xét '+info93.permission,async()=>{if(n!==ticket93||!memo.value.trim())return;await rpc93('review',{hash,rev:r.rev,note:memo.value},sid);if(n===ticket93)await edit93(hash)}))
  }
  const hist=el('details');hist.append(el('summary','Lịch sử chấm và sửa'))
- for(const entry of r.history||[])hist.append(el('p',[new Date(entry.at).toLocaleString('vi-VN'),entry.by,entry.value.method==='sbd'?'Sửa SBD từ '+entry.value.old:entry.value.method==='regrade'?'Cập nhật đáp án · '+entry.value.reason+' · Điểm cũ '+entry.value.old:'Chấm',entry.value.sbd,entry.value.code,entry.value.score,JSON.stringify(entry.value.ans)].join(' · ')))
+ for(const entry of r.history||[])hist.append(el('p',[new Date(entry.at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}),entry.by,entry.value.method==='sbd'?'Sửa SBD từ '+entry.value.old:entry.value.method==='regrade'?'Cập nhật đáp án · '+entry.value.reason+' · Điểm cũ '+entry.value.old:'Chấm',entry.value.sbd,entry.value.code,entry.value.score,JSON.stringify(entry.value.ans)].join(' · ')))
  right.append(hist);right.scrollTop=0;dlg.scrollTop=0
 }
 
@@ -2367,16 +2413,20 @@ function pump09(){
  rpc93('detail',{hash:r.hash},s).then(d=>{
  if(epoch09!==epoch||s!==id93||r.rev!==d.rev)return
  const values=counts09(d,info93.keys.find(k=>k.code===d.code))
+ values.history=(d.history||[]).map(e=>({by:e.by,at:e.at,value:{method:e.value?.method,old:e.value?.old,sbd:e.value?.sbd,code:e.value?.code,score:e.value?.score}}))
+ tr.audit?.replaceChildren(audit09(values.history))
  cache09.set(key,values);cells.forEach((c,i)=>c.textContent=values[i])
- }).catch(()=>cells.forEach(c=>c.textContent='—')).finally(()=>{active09--;pump09()})
+ }).catch(()=>{if(tr.audit)tr.audit.textContent='Chưa tải được lịch sử';if(!r.ans)cells.forEach(c=>c.textContent='—')}).finally(()=>{active09--;pump09()})
  }
 }
 function toolbar09(tools,search,filter){
  if(subject09!==id93){subject09=id93;selection09.clear();cache09.clear();sort09='error';order09=1}
  const more=el('details'),wrap=el('div'),room=el('select')
  more.id='more09';more.append(el('summary','Thêm ▾'),wrap)
- for(const child of [...tools.children])if(child!==search&&child!==filter)wrap.append(child)
+ const unlock=[...tools.children].find(x=>x.textContent==='Mở khóa chấm thi')
+ for(const child of [...tools.children])if(child!==search&&child!==filter&&child!==unlock)wrap.append(child)
  tools.replaceChildren(search,room,filter,more)
+ if(unlock){unlock.textContent='Mở khóa chấm để nạp thêm file';unlock.className='green';tools.prepend(unlock)}
  room.id='room09';room.setAttribute('aria-label','Phòng thi')
  room.add(new Option('Tất cả phòng',''))
  for(const x of [...new Set(Object.values(info93.roster).map(p=>p.room).filter(Boolean))].sort((a,b)=>String(a).localeCompare(b,'vi',{numeric:true})))room.add(new Option(x,x))
@@ -2407,6 +2457,7 @@ function stats07(){
  b.classList.toggle('chosen09',$('filter93')?.value===f);statsBox07.append(b)
  }
 
+ statsBox07.prepend(el('strong',info93.closed?'Đã khóa':'Đang mở chấm'))
  statsBox07.append(action('Trạng thái',()=>{
  const box=$('body93').querySelector('.scroll09')
  if(box){box.scrollLeft=box.scrollWidth;box.querySelector('thead th:nth-last-child(2) button')?.focus({preventScroll:true})}
@@ -2453,11 +2504,14 @@ function draw09(shown){
  const paper=tr.insertCell();if(r.score!=null)paper.append(button93('Xem',()=>photo09(r,true)));else paper.textContent='—'
  const key=[s,r.hash,r.rev,info93.key_rev].join('/'),cells=[tr.insertCell(),tr.insertCell(),tr.insertCell()]
  cells.forEach((c,j)=>c.textContent=cache09.get(key)?.[j]??(r.score==null?'—':'…'))
- if(r.ans&&r.score!=null){const vals=counts09(r,info93.keys.find(k=>k.code===r.code));cells.forEach((cell,j)=>cell.textContent=vals[j])}else if(!cache09.has(key)&&r.score!=null){tr.job09={tr,r,cells,s,key,epoch09:epoch};observe09.observe(tr)}
- tr.insertCell().textContent=scoreText911(r.score)
+ if(r.ans&&r.score!=null){const vals=counts09(r,info93.keys.find(k=>k.code===r.code));cells.forEach((cell,j)=>cell.textContent=vals[j])}if(!cache09.has(key)&&(r.rev>0||(!r.ans&&r.score!=null))){tr.job09={tr,r,cells,s,key,epoch09:epoch};observe09.observe(tr)}
+ tr.insertCell().textContent=r.dup?'—':scoreText911(r.score)
  const status=tr.insertCell();const issue=problem93(r)
  if(error07(r)){status.className='err';const btn=action(issue,()=>edit93(r.hash).catch(e=>note93(e.message)));btn.style='white-space:normal;text-align:left;color:#973600;background:#fff3d8;padding:5px 8px';status.append(btn)}
  else if(r.score==null)status.textContent='Chưa chấm'
+ status.style.whiteSpace='pre-line';status.style.minWidth='240px'
+ if(status.firstChild?.style)status.firstChild.style.whiteSpace='pre-line'
+ if(r.rev>0){tr.audit=el('div');status.append(tr.audit);tr.audit.append(audit09(cache09.get(key)?.history))}
  const actions=tr.insertCell()
  if(info93.write){
  if(!error07(r))actions.append(button93(r.score==null?'Chấm':'Tính lại',()=>grade09([r],'one')))
