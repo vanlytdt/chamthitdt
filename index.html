@@ -1718,6 +1718,12 @@ async function pub99(parent,sid,team=false){
  }
  expected.oninput=check;check()
  bar.append(btn,action('Tải lại',draw))
+ if(locked&&!pub){const reopen=action('Mở khóa chấm thi',async()=>{
+ if(!live()||!confirm('Mở khóa môn thi để nạp thêm hoặc sửa bài? Giữ nguyên điểm và phiếu đã chấm.'))return;
+ card.inert=true;
+ try{await rpc('reopen',{snapshot:st.snapshot});if(!live())return;if(team){await load93();note93('Đã mở khóa chấm thi.')}else await draw();}
+ catch(e){msg.textContent=e.message}finally{card.inert=false}
+ });bar.append(reopen)}
  card.append(el('p',st.mixed?'Công bố điểm tổng gồm các thành phần đã lưu.':'Công bố điểm trắc nghiệm. Nếu môn có tự luận hoặc nói, hãy cộng điểm trước.'),opt,scanOpt,wholeLabel,privacy,bar,msg)
  if(st.log.length){const log=el('details');log.append(el('summary','Lịch sử công bố'));for(const x of st.log)log.append(el('p',[new Date(x.stamp).toLocaleString('vi-VN'),x.actor,x.event].join(' · ')));card.append(log)}
  }catch(e){if(live())card.replaceChildren(el('h2','Công bố điểm'),el('p',e.message,'warn'),action('Tải lại',draw))}
