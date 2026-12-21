@@ -144,7 +144,7 @@
 #body93 .scroll09 td:nth-child(13){font-weight:bold;color:#116845}
 #body93 .scroll09 tr:hover td{background:#f2f8ff}
 #body93 .pan88{margin:4px 0}
-</style></head><body><header><div><h1>TDT OMR · V0.9.1</h1><small>TRƯỜNG THPT TÔN ĐỨC THẮNG · chamthitdt.com</small></div><div id="identity" hidden><span id="who"></span> <button class="secondary" id="logout">Đăng xuất</button></div></header><main><section id="login" class="card login"><details id="lookup99"><summary>Tra cứu điểm thi</summary><form id="form99"><label for="exam99">Kỳ thi</label><select id="exam99" required></select><label for="sbd99">Số báo danh</label><input id="sbd99" required maxlength="8" autocomplete="off" inputmode="numeric" placeholder="Nhập 8 chữ số"><button type="submit">Tra cứu</button></form><p role="status" id="message99"></p><div id="out99"></div></details><h2>Đăng nhập hệ thống</h2><p class="muted">Tài khoản do nhà trường cấp.</p><form id="loginForm"><label for="email">Tên đăng nhập (email)</label><input id="email" type="email" autocomplete="username" required><label for="password">Mật khẩu</label><input id="password" type="password" autocomplete="current-password" required><button class="full" id="signIn">Đăng nhập</button></form><p id="loginMsg" class="err" role="status"></p></section><section id="app" hidden><details id="team93" hidden class="card"><summary style="cursor:pointer;color:#135e82;font-weight:bold;font-size:19px">Chấm chung · Phiếu trên máy chủ</summary>
+</style></head><body><header><div><h1>TDT OMR · V0.9.1</h1><small>TRƯỜNG THPT TÔN ĐỨC THẮNG · chamthitdt.com</small></div><div id="identity" hidden><span id="who"></span> <small id="health19" role="status" style="color:inherit;margin:0 6px"></small> <button class="secondary" id="logout">Đăng xuất</button></div></header><main><section id="login" class="card login"><details id="lookup99"><summary>Tra cứu điểm thi</summary><form id="form99"><label for="exam99">Kỳ thi</label><select id="exam99" required></select><label for="sbd99">Số báo danh</label><input id="sbd99" required maxlength="8" autocomplete="off" inputmode="numeric" placeholder="Nhập 8 chữ số"><button type="submit">Tra cứu</button></form><p role="status" id="message99"></p><div id="out99"></div></details><h2>Đăng nhập hệ thống</h2><p class="muted">Tài khoản do nhà trường cấp.</p><form id="loginForm"><label for="email">Tên đăng nhập (email)</label><input id="email" type="email" autocomplete="username" required><label for="password">Mật khẩu</label><input id="password" type="password" autocomplete="current-password" required><button class="full" id="signIn">Đăng nhập</button></form><p id="loginMsg" class="err" role="status"></p></section><section id="app" hidden><details id="team93" hidden class="card"><summary style="cursor:pointer;color:#135e82;font-weight:bold;font-size:19px">Chấm chung · Phiếu trên máy chủ</summary>
 <div class="row"><select id="subject93" aria-label="Môn được phân công"></select><button type="button" id="refresh93">Tải lại</button></div>
 <div id="tools93"></div><p role="status" id="note93"></p><div id="body93"></div><div id="edit93"></div></details>
 <div class="card" id="connectionCard"><h2>Tổng quan kết nối</h2><p id="connection" role="status"></p><p class="warn">Bản thử nghiệm: Admin có thể quản lý kỳ thi, môn và phòng trên đám mây. Các chức năng chấm thi vẫn đang thử nghiệm. Chưa nhập dữ liệu học sinh thật. Chấm chung lấy dữ liệu từ Supabase và Google Drive.</p><button id="refresh" class="secondary">Làm mới dữ liệu</button></div><section class="card" id="examHome" hidden><div id="examListTop"><h2>Quản lý kỳ thi</h2><div><button class="secondary" id="globalSubjects" type="button">Danh mục môn học</button> <button id="newExam" type="button" style="background:#238347">＋ Tạo kỳ thi</button></div></div><section hidden id="driveCard" class="card"><h3>Lưu trữ Google Drive</h3><p>Vào Chấm bài để bật lưu ảnh thử theo môn.</p><button id="driveStart" type="button">Kết nối Google Drive</button> <button id="driveCheck" class="secondary" type="button">Kiểm tra kết nối</button><p id="driveMsg" role="status"></p></section><form id="examCreate" hidden><h3>Tạo kỳ thi mới</h3><label for="newExamName">Tên kỳ thi</label><input id="newExamName" maxlength="180" required placeholder="Kiểm tra cuối HKI"><label for="newExamYear">Năm học</label><input id="newExamYear" value="2026-2027" pattern="[0-9]{4}-[0-9]{4}" required><fieldset><legend>Chọn khối để tạo riêng từng kỳ thi (tùy chọn)</legend><label><input type="checkbox" value="10" name="newGrade"> Khối 10</label><label><input type="checkbox" value="11" name="newGrade"> Khối 11</label><label><input type="checkbox" value="12" name="newGrade"> Khối 12</label><p class="muted">Không chọn khối: tạo một kỳ thi chung. Khi chọn nhiều khối, mỗi khối được lưu riêng.</p></fieldset><button id="newExamSave">Tạo kỳ thi</button> <button class="secondary" type="button" id="newExamCancel">Hủy</button></form><div id="examListFilter"><div><label for="examSearch">Tìm kỳ thi</label><input id="examSearch" placeholder="Tên kỳ thi"></div><div><label for="examYearFilter">Năm học</label><select id="examYearFilter"></select></div><div><label for="examGradeFilter">Khối</label><select id="examGradeFilter"><option value="">Tất cả khối</option><option value="10">Khối 10</option><option value="11">Khối 11</option><option value="12">Khối 12</option></select></div><div><label for="examArchiveFilter">Trạng thái</label><select id="examArchiveFilter"><option value="active">Đang quản lý</option><option value="archived">Đã lưu trữ</option><option value="all">Tất cả</option></select></div></div><p id="examHomeMsg" role="status"></p><div id="examCards"></div></section>
@@ -157,9 +157,9 @@
 'use strict';const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();
 const URL_PROJECT='https://bjibresjuprqbqtnurvh.supabase.co', PUBLIC_KEY='sb_publishable_aRHg5bKTnLwlNNqwNYP1Ow_b3_0kV-K';
 let create96=false;let client,profile=null,epoch=0,reportEpoch=0;let workspaceExam=null,workspaceSubject=null,workspaceTab='subjects',workData={exams:[],exam_subjects:[],subjects:[],exam_rooms:[]},creatorNames={},examCreationBusy=false;
-function text(id,value){$(id).textContent=value??''}function table(id,headers,rows){const t=document.createElement('table'),head=t.createTHead().insertRow();for(const h of headers){const th=document.createElement('th');th.textContent=h;head.append(th)}const b=t.createTBody();for(const r of rows){const tr=b.insertRow();for(const v of r)tr.insertCell().textContent=v??'—'}$(id).replaceChildren(t);if(!rows.length){const p=document.createElement('p');p.textContent='Chưa có dữ liệu.';$(id).append(p)}}function tiles(id,items){$(id).replaceChildren(...items.map(([name,value])=>{const d=document.createElement('div');d.className='tile';const a=document.createElement('div');a.textContent=name;const b=document.createElement('div');b.className='num';b.textContent=value??'—';d.append(a,b);return d}))}function options(id,rows){$(id).replaceChildren(...rows.map(([v,t])=>new Option(t,v)))}async function checked(p){const r=await p;if(r.error)throw Error(r.error.message);return r.data}function closeLegacy(){$('frameHost').replaceChildren();$('openLegacy').hidden=false;$('closeLegacy').hidden=true}function clear(){$('lookup99').open=false;$('out99').replaceChildren();create96=false;paperReady=false;paperResults.clear();paperSerial++;paperRows=[];paperPeople.clear();$('paperTable').replaceChildren();$('paperList').hidden=true;clearCodes();clearEssay();workspaceExam=null;workspaceSubject=null;workspaceTab='subjects';workData={exams:[],exam_subjects:[],subjects:[],exam_rooms:[]};creatorNames={};for(const id of ['examHome','workspaceHeader','notReady','subjectList','codes','paperList'])$(id).hidden=true;$('examCards').replaceChildren();$('examCreate').hidden=true;text('examHomeMsg','');profile=null;resetRoster();$('roster').hidden=true;catData={};catId=null;$('catFields').replaceChildren();$('catList').replaceChildren();$('catExtra').replaceChildren();text('catMsg','');reportEpoch++;closeLegacy();for(const id of ['staff','admin','student','legacy','app','identity','catalog'])$(id).hidden=true;for(const id of ['tiles','errors','scores','distribution','accounts','published','subject','room'])$(id).replaceChildren();$('login').hidden=false;text('who','');text('connection','')}
+function text(id,value){$(id).textContent=value??''}function table(id,headers,rows){const t=document.createElement('table'),head=t.createTHead().insertRow();for(const h of headers){const th=document.createElement('th');th.textContent=h;head.append(th)}const b=t.createTBody();for(const r of rows){const tr=b.insertRow();for(const v of r)tr.insertCell().textContent=v??'—'}$(id).replaceChildren(t);if(!rows.length){const p=document.createElement('p');p.textContent='Chưa có dữ liệu.';$(id).append(p)}}function tiles(id,items){$(id).replaceChildren(...items.map(([name,value])=>{const d=document.createElement('div');d.className='tile';const a=document.createElement('div');a.textContent=name;const b=document.createElement('div');b.className='num';b.textContent=value??'—';d.append(a,b);return d}))}function options(id,rows){$(id).replaceChildren(...rows.map(([v,t])=>new Option(t,v)))}async function checked(p){const r=await p;if(r.error)throw Error(r.error.message);return r.data}function closeLegacy(){$('frameHost').replaceChildren();$('openLegacy').hidden=false;$('closeLegacy').hidden=true}function clear(){document.getElementById('csdln22')?.close();++seq19;text('health19','');text('driveMsg','');$('driveStart').disabled=$('driveCheck').disabled=false;$('lookup99').open=false;$('out99').replaceChildren();create96=false;paperReady=false;paperResults.clear();paperSerial++;paperRows=[];paperPeople.clear();$('paperTable').replaceChildren();$('paperList').hidden=true;clearCodes();clearEssay();workspaceExam=null;workspaceSubject=null;workspaceTab='subjects';workData={exams:[],exam_subjects:[],subjects:[],exam_rooms:[]};creatorNames={};for(const id of ['examHome','workspaceHeader','notReady','subjectList','codes','paperList'])$(id).hidden=true;$('examCards').replaceChildren();$('examCreate').hidden=true;text('examHomeMsg','');profile=null;resetRoster();$('roster').hidden=true;catData={};catId=null;$('catFields').replaceChildren();$('catList').replaceChildren();$('catExtra').replaceChildren();text('catMsg','');reportEpoch++;closeLegacy();for(const id of ['staff','admin','student','legacy','app','identity','catalog'])$(id).hidden=true;for(const id of ['tiles','errors','scores','distribution','accounts','published','subject','room'])$(id).replaceChildren();$('login').hidden=false;text('who','');text('connection','')}
 async function activate(session){const n=++epoch;clear();if(!session)return;try{if(await checked(client.rpc('tdt_pending94'))){if(n===epoch)await password94(session);return}const p=await checked(client.rpc('tdt_my_profile'));if(n!==epoch)return;if(!p?.is_active||!['admin','teacher','student'].includes(p.role)){text('loginMsg','Tài khoản chưa được kích hoạt hoặc chưa có hồ sơ.');await client.auth.signOut();return}profile=p;$('team93').hidden=p.role==='student';v05RestoreWorkspace();$('driveCard').hidden=p.role!=='admin';$('driveMsg').replaceChildren();
-if(p.role==='admin'&&driveReturn.has('drive_state')){workspaceExam=null;workspaceSubject=null;workspaceTab='subjects';void driveRun('finish')}$('login').hidden=true;$('app').hidden=false;$('identity').hidden=false;text('who',p.full_name+' · '+p.role);text('connection','Đã xác thực tài khoản và đọc hồ sơ từ Supabase.');$('connection').className='ok';for(const id of ['staff','admin','catalog','roster','legacy'])$(id).hidden=true;$('student').hidden=p.role!=='student';if(p.role==='teacher')$('team93').open=true;await refresh(n)}catch(e){if(n===epoch){clear();text('loginMsg','Lỗi kết nối: '+e.message)}}}
+if(p.role==='admin'&&driveReturn.has('drive_state')){workspaceExam=null;workspaceSubject=null;workspaceTab='subjects';void driveRun('finish')}else void check19(n);$('login').hidden=true;$('app').hidden=false;$('identity').hidden=false;text('who',p.full_name+' · '+p.role);text('connection','Đã xác thực tài khoản và đọc hồ sơ từ Supabase.');$('connection').className='ok';for(const id of ['staff','admin','catalog','roster','legacy'])$(id).hidden=true;$('student').hidden=p.role!=='student';if(p.role==='teacher')$('team93').open=true;await refresh(n)}catch(e){if(n===epoch){clear();text('loginMsg','Lỗi kết nối: '+e.message)}}}
 async function refresh(n=epoch){if(!profile)return;try{if(profile.role==='student'){const [r,m]=await Promise.all([checked(client.rpc('tdt_my_published_results')),checked(client.rpc('tdt_my_published_essay_results'))]);if(n===epoch)table('published',['Kỳ thi','Môn','Năm học','Hình thức','Điểm','Tối đa'],[...r.map(x=>[x.exam_name,x.subject_name,x.school_year,'Trắc nghiệm',x.total_score,x.max_score]),...m.map(x=>[x.exam_name,x.subject_name,x.school_year,'Tự luận',x.total_score,x.max_score])]);return}const [es,ex,su]=await Promise.all([checked(client.from('exam_subjects').select('id,exam_id,subject_id,grade,assessment_mode,display_name,form_choice,score_choice,created_at')),checked(client.from('exams').select('id,exam_name,school_year,archived_at,created_at,status')),checked(client.from('subjects').select('id,subject_name'))]);if(n!==epoch)return;create96=profile.role==='admin'
 if(profile.role==='teacher'){
  const [c,assigned]=await Promise.all([checked(client.rpc('tdt_create96',{payload:null})),checked(client.rpc('tdt_setup96',{task:'catalog'}))]);if(n!==epoch)return;create96=c.allowed
@@ -256,7 +256,195 @@ function sortRoomRows(rows){return [...rows].sort((a,b)=>{const x=String(a.room_
 function scopedCatalogRows(k){const rows=catData[kinds[k]]||[];if(k==='subject')return rows;if(k==='exam')return rows.filter(x=>x.id===workspaceExam);if(k==='exam_subject')return rows.filter(x=>x.exam_id===workspaceExam);return sortRoomRows(rows.filter(x=>scopedSubjects().some(y=>y.id===x.exam_subject_id)&&(!workspaceSubject||x.exam_subject_id===workspaceSubject)))}
 function el(tag,txt,cls){const x=document.createElement(tag);if(txt!=null)x.textContent=txt;if(cls)x.className=cls;return x}
 function action(txt,fn,cls='secondary'){const b=el('button',txt,cls);b.type='button';b.onclick=fn;return b}
-function renderExamCards(){const a=workData.exams,yr=$('examYearFilter').value,arch=$('examArchiveFilter').value,q=$('examSearch').value.trim().toLocaleLowerCase('vi');const years=[...new Set(a.map(x=>x.school_year))].sort().reverse();options('examYearFilter',[['','Tất cả năm học'],...years.map(x=>[x,x])]);if(years.includes(yr))$('examYearFilter').value=yr;const gf=$('examGradeFilter').value;const list=a.filter(x=>(!gf||examGrade(x)===gf||workData.exam_subjects.some(y=>y.exam_id===x.id&&String(y.grade)===gf))&&(!yr||x.school_year===yr)&&(arch==='all'||(arch==='archived')===!!x.archived_at)&&x.exam_name.toLocaleLowerCase('vi').includes(q)).sort((x,y)=>String(y.created_at||'').localeCompare(String(x.created_at||'')));const host=$('examCards');host.replaceChildren();for(const x of list){const e=el('article',undefined,'examEntry');const heading=el('h3');heading.append(action(x.exam_name,()=>openExam(x.id),'examLink'));e.append(heading);let date=x.created_at?new Date(x.created_at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'Chưa có thông tin';const es=workData.exam_subjects.filter(y=>y.exam_id===x.id);const grades=[...new Set(es.map(y=>y.grade))].sort();e.append(el('p',`Năm học ${x.school_year} · Ngày tạo: ${date} · Người tạo: ${creatorNames[x.id]||'Chưa có thông tin'} · ${x.archived_at?'Đã lưu trữ':x.status==='closed'?'Đã đóng':x.status==='active'?'Đang diễn ra':'Bản nháp'}`,'examMeta'));const metrics=el('div',undefined,'examMetrics');for(const [k,v] of [['Khối',grades.join(', ')||examGrade(x)||'Chưa gán'],['Môn theo khối',es.length],['Phòng theo môn',workData.exam_rooms.filter(r=>es.some(y=>y.id===r.exam_subject_id)).length]]){const d=el('span',k+': ');d.append(el('strong',String(v)));metrics.append(d)}e.append(metrics);const buttons=el('div',undefined,'examActions');buttons.append(action('Mở kỳ thi',()=>openExam(x.id)));if(profile?.role==='admin'){buttons.append(action('Phân công chấm',()=>openExam(x.id,'grade94')),action('Sửa',()=>openExam(x.id,'exam')),action(x.archived_at?'Khôi phục':'Lưu trữ',()=>archiveExam(x)));const b=action('Xóa',()=>deleteCatalog('exam',x.id));b.style.color='#b91c1c';buttons.append(b)}e.append(buttons);host.append(e)}if(!list.length)host.append(el('p','Không có kỳ thi phù hợp.','muted'))}
+const names22={KTPL:['gdktpl','gdktvapl','kinhtephapluat','giaoduckinhtevaphapluat','giaoduckinhtephapluat'],TO:['toan','toanhoc'],LY:['vatli','vatly'],HO:['hoa','hoahoc'],SI:['sinh','sinhhoc'],TI:['tin','tinhoc'],SU:['su','lichsu'],DI:['diali','dialy'],CN:['congnghe'],NN1:['ngoaingu1','ngoaingu','tienganh','anhvan','anh','tienganh1'],VA:['nguvan','van']}
+const norm22=x=>fold93(String(x??'')).replace(/[^a-z0-9]/g,'')
+const tag22=(p,n)=>Array.from(p.getElementsByTagNameNS('*',n))
+async function read22(file){
+ if(!window.JSZip)throw Error('Chưa tải được thư viện Excel. Tải lại trang.')
+ const zip=await JSZip.loadAsync(await file.arrayBuffer())
+ async function xml(path){
+ const f=zip.file(path);if(!f)throw Error('Mẫu thiếu '+path)
+ const d=new DOMParser().parseFromString(await f.async('string'),'application/xml')
+ if(tag22(d,'parsererror').length)throw Error('Không đọc được '+path)
+ return d
+ }
+ const wb=await xml('xl/workbook.xml'),rels=await xml('xl/_rels/workbook.xml.rels')
+ const paths=new Map(tag22(rels,'Relationship').map(x=>[x.getAttribute('Id'),new URL(x.getAttribute('Target'),'https://local/xl/workbook.xml').pathname.slice(1)]))
+ const strings=zip.file('xl/sharedStrings.xml')?tag22(await xml('xl/sharedStrings.xml'),'si').map(x=>tag22(x,'t').map(t=>t.textContent).join('')):[]
+ function val(c){
+ if(!c)return ''
+ const t=c.getAttribute('t'),s=tag22(c,'v')[0]?.textContent
+ return String(t==='s'?strings[s]:t==='inlineStr'?c.textContent:s??'').trim()
+ }
+ const sheets=[]
+ for(const sh of tag22(wb,'sheet')){
+ const id=sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'),path=paths.get(id),key=sh.getAttribute('name')
+ if(!path?.startsWith('xl/worksheets/'))throw Error('Không đọc được sheet '+key)
+ const d=await xml(path),rows=[],seen=new Set()
+ let title='',subject='',valid=false
+ for(const row of tag22(d,'row')){
+ const n=Number(row.getAttribute('r')),c={}
+ for(const cell of tag22(row,'c'))c[cell.getAttribute('r').replace(/[0-9]/g,'')]=cell
+ if(n===2)title=val(c.A)
+ if(n===3)subject=val(c.A).replace(/^.*?:\s*/,'')
+ if(n===5)valid=['stt','maphongthi','sobaodanh','tuluan','tracnghiem','diemphuckhaotuluan','diemphuckhaotracnghiem'].every((x,i)=>norm22(val(c['ABCDEFG'[i]]))===x)
+ if(n<=5)continue
+ const sbd=val(c.C)
+ if(!sbd)continue
+ if(seen.has(sbd))throw Error(key+' · Trùng SBD '+sbd+' ở dòng '+n+'. Kiểm tra lại mẫu.')
+ seen.add(sbd)
+ rows.push({row,n,c,sbd,room:val(c.B)})
+ }
+ if(!valid)throw Error('Sheet '+key+' không đúng 7 cột theo mẫu ngành ở dòng 5.')
+ sheets.push({key,path,d,title,subject,rows})
+ }
+ if(!sheets.length)throw Error('Không có sheet điểm.')
+ return {zip,sheets}
+}
+function map22(sh,list){
+ const aliases=[norm22(sh.subject),norm22(sh.key),...(names22[sh.key]||[])].filter(Boolean)
+ const candidates=list.filter(x=>[subjectTitle(x),workData.subjects.find(q=>q.id===x.subject_id)?.subject_name].some(n=>n&&aliases.includes(norm22(n).replace(/(?:khoi|k)?1[012]$/,''))))
+ return candidates.length===1?candidates[0].id:''
+}
+async function scores22(x,shared,nn){
+ const essay=x.assessment_mode==='essay'
+ const roster=await checked(client.rpc('tdt_essay_roster',{p_subject:x.id}))
+ const data=essay?null:shared.has(x.id)?await mixCall911(x.id):null
+ const m=data?.mix,points=new Map(),all=new Map()
+ for(const v of data?.rows||[]){
+ const id=String(v.sbd).trim()
+ if(points.has(id))throw Error(subjectTitle(x)+' · Trùng SBD '+id+' trong Chấm chung.')
+ points.set(id,v)
+ }
+ for(const row of roster.rows){
+ const id=String(row.sbd??'').trim()
+ if(!id)continue
+ if(all.has(id))throw Error(subjectTitle(x)+' · Trùng SBD '+id+' trong danh sách môn.')
+ const r=points.get(id)
+ let tl=null,tn=null,missing=false
+ if(essay)tl=scoreNumber(row.score)
+ else if(r){
+ tn=m?(Number(m.tn)>0?scoreNumber(r.tn):null):scoreNumber(r.raw??r.total)
+ if(m){
+ const a=Number(m.tl)>0,b=Number(m.oral)>0
+ if(b&&!nn)throw Error('Kiểm tra ghép môn có điểm nói với sheet NN1.')
+ const written=a?scoreNumber(r.tl):0,oral=b?scoreNumber(r.oral):0
+ if(a||b){
+ if(written===null||oral===null)missing=true
+ else tl=Math.round((written+oral+Number.EPSILON)*100)/100
+ }
+ if(Number(m.tn)>0&&tn===null)missing=true
+ }
+ }
+ for(const v of [tl,tn])if(v!==null&&(v<0||v>10))throw Error(subjectTitle(x)+' · Điểm ngoài thang 10 ở SBD '+id)
+ all.set(id,{tl,tn,missing,room:row.room||roster.rooms?.find(z=>z.id===row.room_id)?.name})
+ }
+ for(const id of points.keys())if(!all.has(id))throw Error(subjectTitle(x)+' · SBD '+id+' không khớp danh sách môn.')
+ return all
+}
+function fill22(sh,all){
+ let count=0,missing=0,unmatched=0,rooms=0,existing=0
+ const used=new Set()
+ for(const {row,c,n,sbd,room} of sh.rows){
+ const p=all.get(sbd)
+ if(!p){unmatched++;continue}
+ used.add(sbd)
+ if(room&&p.room&&norm22(room).replace(/^phong/,'')!==norm22(p.room).replace(/^phong/,''))rooms++
+ if(p.missing||p.tl===null&&p.tn===null)missing++
+ let wrote=false
+ for(const [col,v] of [['D',p.tl],['E',p.tn]]){
+ let cell=c[col]
+ if(cell&&(tag22(cell,'f').length||tag22(cell,'v').some(x=>x.textContent!=='')||tag22(cell,'is').length)){existing++;continue}
+ if(v===null)continue
+ const node=k=>sh.d.createElementNS(row.namespaceURI,(row.prefix?row.prefix+':':'')+k)
+ if(!cell){
+ cell=node('c');cell.setAttribute('r',col+n)
+ const next=Object.keys(c).find(k=>k>col)
+ row.insertBefore(cell,next?c[next]:null);c[col]=cell
+ }
+ cell.setAttribute('t','n');const num=node('v');num.textContent=String(v);cell.replaceChildren(num);wrote=true
+ }
+ if(wrote)count++
+ }
+ const outside=[...all].filter(([id,p])=>!used.has(id)&&(p.tl!==null||p.tn!==null)).length
+ return {count,missing,unmatched,rooms,existing,outside}
+}
+function export22(exam,subjects){
+ if(profile?.role!=='admin')return
+ const dlg=el('dialog'),file=el('input'),msg=el('p'),area=el('div'),result=el('div'),ep=epoch
+ dlg.style='width:min(850px,95vw);max-height:90vh;border:0;border-radius:14px;padding:22px;color:#18374e'
+ file.type='file';file.accept='.xlsx'
+ const active=()=>ep===epoch&&profile?.role==='admin'&&dlg.open
+ const close=action('Đóng',()=>dlg.close())
+ dlg.id='csdln22';close.style.float='right'
+ dlg.onclose=()=>dlg.remove()
+ dlg.append(close,el('h2','Xuất điểm CSDLN'),el('strong',exam.exam_name),el('p','Chọn file .xlsx của ngành có danh sách học sinh. Chỉ điền ô trống ở D và E theo SBD. Giữ nguyên thứ tự từng sheet, từng dòng và điểm phúc khảo. NN1 cộng điểm nói vào tự luận.'),file,msg,area,result)
+ document.body.append(dlg);dlg.showModal()
+ file.onchange=async()=>{
+ area.replaceChildren();result.replaceChildren();if(!file.files.length)return
+ msg.textContent='Đang đọc mẫu…';file.disabled=true
+ try{
+ const source=file.files[0],book=await read22(source)
+ if(!active())return
+ const grade=examGrade(exam)||([...new Set(subjects.map(x=>String(x.grade)))].length===1?String(subjects[0].grade):'')
+ const table=el('table'),head=table.createTHead().insertRow(),body=table.createTBody()
+ for(const s of ['Sheet','Môn trong mẫu','Số dòng','Môn trên máy chủ'])head.append(el('th',s))
+ const ids=[]
+ for(const sh of book.sheets){
+ const g=sh.title.match(/khối\s*(1[012])/i)?.[1]
+ if(g&&grade&&g!==grade)throw Error('Mẫu khối '+g+' không khớp kỳ thi khối '+grade+'. Chọn đúng mẫu của ngành.')
+ const choices=subjects.filter(x=>!g||String(x.grade)===g)
+ const tr=body.insertRow(),sel=el('select')
+ for(const v of [sh.key,sh.subject,sh.rows.length])tr.insertCell().textContent=v
+ sel.add(new Option('Giữ trống / không ghép',''))
+ for(const x of choices)sel.add(new Option(subjectTitle(x)+' · K'+x.grade,x.id))
+ sel.value=map22(sh,choices);tr.insertCell().append(sel);ids.push(sel)
+ }
+ msg.textContent=book.sheets[0].title+' · Kiểm tra đúng kỳ thi và môn trước khi xuất.'
+ const run=action('Lấy điểm và kiểm tra',async()=>{
+ file.disabled=run.disabled=true;ids.forEach(x=>x.disabled=true);result.replaceChildren()
+ try{
+ const used=ids.map(s=>s.value).filter(Boolean)
+ if(!used.length||new Set(used).size!==used.length)throw Error('Chọn ít nhất một môn và không ghép cùng môn vào nhiều sheet.')
+ const selected=subjects.filter(x=>used.includes(x.id))
+ const shared=new Set(selected.some(x=>x.assessment_mode!=='essay')?(await rpc93('subjects',{},null)).map(x=>x.id):[])
+ const {zip,sheets}=await read22(source)
+ const notes=[];let total=0
+ for(const [i,sh] of sheets.entries()){
+ if(!active())return
+ const x=selected.find(x=>x.id===ids[i].value)
+ if(!x){notes.push(sh.key+' · Giữ nguyên sheet');continue}
+ msg.textContent='Đang lấy điểm '+subjectTitle(x)+'…'
+ const all=await scores22(x,shared,sh.key==='NN1')
+ if(!active())return
+ const q=fill22(sh,all)
+ if(q.count)zip.file(sh.path,new XMLSerializer().serializeToString(sh.d))
+ total+=q.count
+ notes.push(sh.key+' · Điền '+q.count+'/'+sh.rows.length+' dòng'+(q.missing?' · Thiếu điểm '+q.missing:'')+(q.unmatched?' · Không khớp SBD '+q.unmatched:'')+(q.rooms?' · Khác phòng '+q.rooms:'')+(q.existing?' · Giữ '+q.existing+' ô đã có dữ liệu':'')+(q.outside?' · Có điểm ngoài mẫu '+q.outside:''))
+ }
+ if(!active())return
+ for(const line of notes)result.append(el('div',line))
+ const skip=subjects.filter(x=>!used.includes(x.id)).map(subjectTitle)
+ if(skip.length)result.append(el('p','Môn không xuất vì chưa ghép sheet · '+skip.join(', '),'warn'))
+ msg.textContent=total?'Đã kiểm tra. Xem kết quả dưới đây trước khi tải.':'Không có ô điểm mới để xuất. Kiểm tra mẫu và dữ liệu máy chủ.'
+ if(!total)return
+ const download=action('Tải Excel CSDLN',async()=>{
+ download.disabled=true
+ try{
+ const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+ if(!active()||!download.isConnected)return
+ const a=el('a');a.href=URL.createObjectURL(blob);a.download='CSDLN_'+source.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }catch(e){msg.textContent=e.message}finally{download.disabled=false}
+ },'green');result.append(download)
+ }catch(e){msg.textContent=e.message}finally{file.disabled=run.disabled=false;ids.forEach(x=>x.disabled=false)}
+ },'green')
+ table.onchange=()=>result.replaceChildren()
+ area.append(table,run)
+ }catch(e){msg.textContent=e.message}finally{file.disabled=false}
+ }
+}
+
+function renderExamCards(){const a=workData.exams,yr=$('examYearFilter').value,arch=$('examArchiveFilter').value,q=$('examSearch').value.trim().toLocaleLowerCase('vi');const years=[...new Set(a.map(x=>x.school_year))].sort().reverse();options('examYearFilter',[['','Tất cả năm học'],...years.map(x=>[x,x])]);if(years.includes(yr))$('examYearFilter').value=yr;const gf=$('examGradeFilter').value;const list=a.filter(x=>(!gf||examGrade(x)===gf||workData.exam_subjects.some(y=>y.exam_id===x.id&&String(y.grade)===gf))&&(!yr||x.school_year===yr)&&(arch==='all'||(arch==='archived')===!!x.archived_at)&&x.exam_name.toLocaleLowerCase('vi').includes(q)).sort((x,y)=>String(y.created_at||'').localeCompare(String(x.created_at||'')));const host=$('examCards');host.replaceChildren();for(const x of list){const e=el('article',undefined,'examEntry');const heading=el('h3');heading.append(action(x.exam_name,()=>openExam(x.id),'examLink'));e.append(heading);let date=x.created_at?new Date(x.created_at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'Chưa có thông tin';const es=workData.exam_subjects.filter(y=>y.exam_id===x.id);const grades=[...new Set(es.map(y=>y.grade))].sort();e.append(el('p',`Năm học ${x.school_year} · Ngày tạo: ${date} · Người tạo: ${creatorNames[x.id]||'Chưa có thông tin'} · ${x.archived_at?'Đã lưu trữ':x.status==='closed'?'Đã đóng':x.status==='active'?'Đang diễn ra':'Bản nháp'}`,'examMeta'));const metrics=el('div',undefined,'examMetrics');for(const [k,v] of [['Khối',grades.join(', ')||examGrade(x)||'Chưa gán'],['Môn theo khối',es.length],['Phòng theo môn',workData.exam_rooms.filter(r=>es.some(y=>y.id===r.exam_subject_id)).length]]){const d=el('span',k+': ');d.append(el('strong',String(v)));metrics.append(d)}e.append(metrics);const buttons=el('div',undefined,'examActions');buttons.append(action('Mở kỳ thi',()=>openExam(x.id)));if(profile?.role==='admin'){buttons.append(action('Phân công chấm',()=>openExam(x.id,'grade94')),action('Xuất điểm CSDLN',()=>export22(x,es),'green'),action('Sửa',()=>openExam(x.id,'exam')),action(x.archived_at?'Khôi phục':'Lưu trữ',()=>archiveExam(x)));const b=action('Xóa',()=>deleteCatalog('exam',x.id));b.style.color='#b91c1c';buttons.append(b)}e.append(buttons);host.append(e)}if(!list.length)host.append(el('p','Không có kỳ thi phù hợp.','muted'))}
 function openExam(id,tab='roster'){workspaceExam=id;workspaceSubject=null;workspaceTab=tab;catId=null;text('subjectListMsg','');resetRoster();text('catMsg','');renderWorkspace();syncWorkspaceSubjects()}
 function goWorkspace(tab){if(['grade94','subjects','exam','exam_subject','subject','admin'].includes(tab))workspaceSubject=null;workspaceTab=tab;catId=null;resetRoster();text('catMsg','');renderWorkspace();syncWorkspaceSubjects()}
 function openSubject(id,tab=null){const x=scopedSubjects().find(x=>x.id===id);if(!x)return;workspaceSubject=id;workspaceTab=tab||(x.assessment_mode==='essay'?'essay':'papers');catId=null;resetRoster();renderWorkspace();syncWorkspaceSubjects()}
@@ -563,9 +751,34 @@ async function prepare998(s,live,msg,whole=false){
 async function image998(subject,digest){
  const {data:{session}}=await client.auth.getSession()
  if(!session||session.user.id!==profile?.id||!['teacher','admin'].includes(profile.role))throw Error('Đăng nhập lại tài khoản.')
- const response=await fetch(URL_PROJECT+'/functions/v1/google-drive-callback',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify({action:'image92',subject,digest,team:true})})
- if(!response.ok||!response.headers.get('content-type')?.startsWith('image/'))throw Error('Không tải được ảnh từ Google Drive. Kiểm tra kết nối hoặc ảnh thiếu trên kho chung.')
- return response.blob()
+ const uid=session.user.id
+ for(let attempt=0;attempt<2;attempt++){
+ let res
+ try{
+ res=await fetch(URL_PROJECT+'/functions/v1/google-drive-callback',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify({action:'image92',subject,digest,team:true}),signal:AbortSignal.timeout(25000)})
+ }catch{if(!attempt)continue;throw Error('Không liên lạc được với google-drive-callback. Kiểm tra mạng hoặc trạng thái triển khai hàm.')}
+ if(uid!==profile?.id)throw Error('Đã đổi tài khoản.')
+ if(!attempt&&[429,502,503,504].includes(res.status)){await new Promise(done=>setTimeout(done,800));continue}
+ return readImage20(res)
+ }
+}
+async function readImage20(res){
+ const type=(res.headers.get('content-type')||'').split(';')[0].toLowerCase().trim()
+ if(res.ok&&(type.startsWith('image/')||!type||type==='application/octet-stream')){
+ const blob=await res.blob()
+ if(!blob.size)throw Error('Tệp ảnh rỗng.')
+ if(type.startsWith('image/'))return blob
+ const bytes=new Uint8Array(await blob.slice(0,12).arrayBuffer())
+ const kind=bytes[0]===255&&bytes[1]===216?'jpeg':bytes[0]===137&&bytes[1]===80?'png':bytes[0]===66&&bytes[1]===77?'bmp':String.fromCharCode(...bytes.slice(8,12))==='WEBP'?'webp':''
+ if(kind)return blob.slice(0,blob.size,'image/'+kind)
+ throw Error('Nội dung tải về không phải ảnh phiếu.')
+ }
+ const data=await res.json().catch(()=>({}))
+ if(typeof data.ok==='boolean'&&!data.error)throw Error('google-drive-callback trả về trạng thái thay vì ảnh. Kiểm tra xem có dán nhầm mã drive-status vào hàm này không.')
+ const detail=typeof data.error==='string'?data.error.slice(0,220):''
+ const msg=detail||({401:'Phiên đăng nhập hết hạn. Đăng nhập lại.',403:'Tài khoản chưa được cấp quyền đọc phiếu.',404:'Kiểm tra hàm google-drive-callback và ảnh trong kho.',429:'Drive đang giới hạn lượt tải. Thử lại sau.'})[res.status]||'Máy chủ không trả về ảnh.'
+ throw Error('Ảnh phiếu · HTTP '+res.status+' · '+msg)
+
 }
 
 async function v01Overlay(r,t=v01Template,k=v01Key?.rows.find(x=>x.code===r.code),decoded=null){const c=decoded||await v01Decode(r.blob);if(!t||!r.grid||!k||!r.ans)return c;const ctx=c.getContext('2d'),sx=c.width/t.w,sy=c.height/t.h;const mark=(o,col)=>{ctx.beginPath();ctx.ellipse(o.x*sx,o.y*sy,Math.max(2,5*sx),Math.max(2,5*sy),0,0,Math.PI*2);ctx.fillStyle=col;ctx.globalAlpha=.75;ctx.fill();ctx.globalAlpha=1};const line=g=>{ctx.strokeStyle='#dc2626';ctx.lineWidth=Math.max(1.5,2.4*Math.min(sx,sy));ctx.beginPath();ctx.moveTo((Math.min(...g.map(o=>o.x))-8)*sx,g[0].y*sy);ctx.lineTo((Math.max(...g.map(o=>o.x))+8)*sx,g[0].y*sy);ctx.stroke()};const double=g=>{for(const offset of [-3,3])line(g.map(o=>({...o,y:o.y+offset})))};const check=(g,a,b,label)=>{if(a!=='!'&&r.issues.some(x=>x===label)){ctx.strokeStyle='#06b6d4';ctx.lineWidth=2*Math.min(sx,sy);ctx.strokeRect((Math.min(...g.map(o=>o.x))-8)*sx,(Math.min(...g.map(o=>o.y))-8)*sy,(Math.max(...g.map(o=>o.x))-Math.min(...g.map(o=>o.x))+16)*sx,(Math.max(...g.map(o=>o.y))-Math.min(...g.map(o=>o.y))+16)*sy);return}if(a==='!'){double(g);return}if(!a){line(g);return}const selected=g.find(o=>o.v===a),correct=g.find(o=>o.v===b);if(selected)mark(selected,a===b?'#16a34a':'#dc2626');if(a!==b&&correct)mark(correct,'#facc15')};r.grid.p1.forEach((g,i)=>check(g,r.ans.p1[i],k.p1[i],'I.'+(i+1)));r.grid.p2.forEach((g,i)=>g.forEach((a,j)=>check(a,r.ans.p2[i][j],k.p2[i][j],'II.'+(i+1)+'abcd'[j])));r.grid.p3.forEach((g,i)=>{let a=r.ans.p3[i],b=k.p3[i],all=g.flat();if(a!=='!'&&r.issues.some(x=>x.startsWith('III.'+(i+1)+' '))){ctx.strokeStyle='#06b6d4';ctx.lineWidth=3;ctx.strokeRect((all[0].x-10)*sx,(all[0].y-10)*sy,(g.at(-1)[0].x-all[0].x+20)*sx,(all.at(-1).y-all[0].y+20)*sy);return}if(a==='!'&&r.shortColumns?.[i]){  const cols=r.shortColumns[i],first=cols.findIndex(Boolean),last=cols.findLastIndex(Boolean);  let drawn=false;  g.forEach((col,j)=>{  const count=(cols[j]==='!'||(j===0&&first>0))?2:(!cols[j]&&first>=0&&first<j&&j<last?3:0);  if(!count||col.length<2)return;  const top=col[0],bottom=col.at(-1),slope=(bottom.x-top.x)/(bottom.y-top.y||1);  const y1=Math.min(...all.map(o=>o.y))-6,y2=Math.max(...all.map(o=>o.y))+6;  ctx.strokeStyle='#dc2626';ctx.lineWidth=Math.max(1,1.45*Math.min(sx,sy));  for(const dx of count===2?[-3,3]:[-4,0,4]){  ctx.beginPath();ctx.moveTo((top.x+(y1-top.y)*slope+dx)*sx,y1*sy);  ctx.lineTo((top.x+(y2-top.y)*slope+dx)*sx,y2*sy);ctx.stroke()  }  drawn=true  });  if(drawn)return } if(!a||a==='!'){const y=(Math.min(...all.map(o=>o.y))+Math.max(...all.map(o=>o.y)))/2;(a==='!'?double:line)([{x:Math.min(...all.map(o=>o.x)),y},{x:Math.max(...all.map(o=>o.x)),y}]);return}const columns=r.shortColumns?.[i]?.join('')===a?r.shortColumns[i]:Array.from(a);for(let j=0;j<columns.length;j++){const o=g[j]?.find(z=>z.v===columns[j]);if(o)mark(o,Number(a)===Number(b)?'#16a34a':'#dc2626')}if(Number(a)!==Number(b)){for(let j=0;j<b.length;j++){const o=g[j]?.find(z=>z.v===b[j]);if(o)mark(o,'#facc15')}}});return c}
@@ -1068,7 +1281,7 @@ async function request92(payload,file){
  else headers['Content-Type']='application/json'
  const res=await fetch(URL_PROJECT+'/functions/v1/google-drive-callback',{method:'POST',headers,body})
  if(scope!==scope92())throw Error('Đã đổi môn.')
- if(res.ok&&payload.action==='image92'&&res.headers.get('content-type')?.startsWith('image/'))return res.blob()
+ if(payload.action==='image92')return readImage20(res)
  const out=await res.json()
  if(!res.ok||out.error||(!out.ok&&!out.items))throw Error(out.error||'Kiểm tra triển khai index.ts V0.9.15.')
  return out
@@ -1876,6 +2089,7 @@ const rpc93=(op,arg={},sid=id93)=>op==='list'?checked(client.rpc('tdt_list09',{s
 const note93=m=>text('note93',m)
 function button93(title,fn){
  const b=action(title,async()=>{const ep=epoch;b.disabled=true;try{await fn()}catch(e){if(ep===epoch)note93(e.message)}finally{b.disabled=false}})
+ if(title==='Chấm tay'||title==='Xóa'){b.style.background=title==='Xóa'?'#bd1725':'#238347';b.style.color='#fff'}
  return b
 }
 function clearEdit93(){
@@ -2004,6 +2218,18 @@ function problem93(r){
  }
  return [...new Set(messages.filter(Boolean))].join('\n')||(r.score==null?'Chưa chấm':'Đã chấm')
 }
+function errors21(cell,r,open=false){
+ cell.replaceChildren()
+ if(!error07(r))return
+ for(const msg of problem93(r).split('\n').filter(Boolean)){
+ const d=open?action(msg,()=>edit93(r.hash).catch(e=>note93(e.message))):el('div',msg)
+ const part=msg.match(/^Phần (III|II|I)\b/i)?.[1]?.toUpperCase()
+ const code=/^(Lỗi mã đề|Mã đề)/i.test(msg)
+ const color=code?'#493500':({I:'#125bb3',II:'#b54900',III:'#754129'})[part]||'#bd1725'
+ d.style.cssText='display:block;white-space:normal;text-align:left;max-width:100%;min-height:0;padding:3px 6px;border:0;font-weight:'+(code?700:500)+';color:'+color+';background:'+(code?'#ffdf44':'transparent')
+ cell.append(d)
+ }
+}
 function auditText09(e){
  const date=new Date(e.at),time=isNaN(date)?'Chưa rõ giờ':date.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour12:false})
  const kind=({sbd:'Sửa SBD',save:'Lưu bài',auto:'Chấm tự động',regrade:'Cập nhật đáp án'})[e.value?.method]||'Cập nhật'
@@ -2089,7 +2315,7 @@ function draw93(){
  for(const r of shown.slice(0,shown.length)){
  const tr=body.insertRow(),p=info93.roster[r.sbd]
  for(const x of [r.sbd,p?.name,p?.class,p?.room,r.code,...(totals?details08(r).map(v=>typeof v==='string'?v:scoreText911(v)):[scoreText911(r.score)]),problem93(r)])tr.insertCell().textContent=x??''
- tr.lastElementChild.style.whiteSpace='pre-line'
+ errors21(tr.lastElementChild,r)
  tr.insertCell().append(button93(info93.write?'Chấm tay':'Xem',()=>edit93(r.hash)))
  }
 }
@@ -2097,11 +2323,8 @@ async function edit93(hash,recognize=false,queue09=[]){
  const sid=id93,n=++ticket93,host=$('edit93')
  clearEdit93();note93('Đang đọc phiếu…')
  const r=await rpc93('detail',{hash})
- const {data:{session}}=await client.auth.getSession()
  if(n!==ticket93)return
- const response=await fetch(URL_PROJECT+'/functions/v1/google-drive-callback',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify({action:'image92',subject:sid,digest:hash,team:true})})
- if(!response.ok||!response.headers.get('content-type')?.startsWith('image/'))throw Error('Không đọc được ảnh. Kiểm tra phân công và Edge Function V0.9.15.')
- const image=await response.blob()
+ const image=await image998(sid,hash)
  if(n!==ticket93)return
  const saved09=r.sbd
  note93('')
@@ -2138,7 +2361,10 @@ async function edit93(hash,recognize=false,queue09=[]){
  img.onclick=()=>scale(zoom===100?175:100)
  function close(){if(!leave())return;dlg.close();++ticket93;clearEdit93();preview07();refresh916()}
  dlg.oncancel=e=>{e.preventDefault();close()}
- bar.append(el('strong','Chấm tay — đối chiếu phiếu và đáp án'),back,forward,action('−',()=>scale(zoom-25)),z,action('+',()=>scale(zoom+25)),marked,action('Đóng ×',close))
+ const rightControls=el('div')
+ rightControls.style='display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-left:auto;max-width:100%;min-width:0'
+ bar.append(el('strong','Chấm tay — đối chiếu phiếu và đáp án'),rightControls)
+ rightControls.append(back,forward,action('−',()=>scale(zoom-25)),z,action('+',()=>scale(zoom+25)),marked,action('Đóng ×',close))
  dlg.append(bar,wrap);host.append(dlg);dlg.showModal();preview07()
  const current=rows93.find(x=>x.hash===hash),issues=current?.issues||[]
  const conflict=el('div')
@@ -2168,7 +2394,7 @@ async function edit93(hash,recognize=false,queue09=[]){
  const strip=el('section')
  strip.style='padding:8px 10px;border-left:4px solid #216390;background:#eff6fb;white-space:pre-line;margin:6px 0'
  strip.append(el('strong','Trạng thái · '+(r.sbd||'Chưa rõ SBD')),audit09(r.history))
- if(error07(current)||current.score==null)strip.append(el('div',problem93(current),'err'))
+ if(error07(current))errors21(strip.appendChild(el('div')),current)
  right.prepend(strip)
  right.addEventListener('input',e=>{if(e.target!==search)dirty=true})
  const duplicateWarning=id=>busyId(id)?'Trùng SBD '+id+'. Giữ tất cả phiếu và mở phiếu còn lại để xử lý. Chưa được công bố khi còn trùng.\n':''
@@ -2266,7 +2492,7 @@ input.oninput=()=>{if(part===2&&input.value.toUpperCase()==='D')input.value='Đ'
  await after18(id,true)
  }catch(e){message.textContent=e.message;message.scrollIntoView()}
  })
- save.className='green';bar.insertBefore(save,bar.lastElementChild)
+ save.className='green';rightControls.insertBefore(save,rightControls.lastElementChild)
  }
  for(const v of r.reviews||[])right.append(el('p',v.kind+' · '+v.by+' · phiên bản '+v.rev+' · '+new Date(v.at).toLocaleString('vi-VN')+' · '+v.note))
  if(['Phúc khảo 1','Phúc khảo 2'].includes(info93.permission)&&r.score!=null){
@@ -2307,7 +2533,37 @@ async function driveCall(data){
  if(!res.ok||result.error)throw Error(result.error||'Kiểm tra Edge Function và cấu hình JWT.');
  return result
 }
+let seq19=0
+async function check19(n){
+ const seq=++seq19,admin=profile.role==='admin',uid=profile.id
+ const live=()=>n===epoch&&seq===seq19&&uid===profile?.id
+ text('health19','Drive · Đang kiểm tra…')
+ if(admin)text('driveMsg','Đang kiểm tra Google Drive…')
+ try{
+ const {data:{session}}=await client.auth.getSession()
+ if(!live())return
+ if(session?.user?.id!==uid)throw Error()
+ const res=await fetch(URL_PROJECT+'/functions/v1/drive-status',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:PUBLIC_KEY},signal:AbortSignal.timeout(15000)})
+ const data=await res.json()
+ if(!res.ok||data.ok!==true)throw Error()
+ if(!live())return
+ text('health19','✓ Drive đã kết nối')
+ if(admin){
+ text('driveMsg','Đã kết nối Google Drive')
+ if(data.mail&&data.folder){
+ const a=el('a','Mở thư mục TDT_OMR');a.href='https://drive.google.com/drive/folders/'+encodeURIComponent(data.folder);a.target='_blank';a.rel='noopener noreferrer'
+ $('driveMsg').replaceChildren('Đã kết nối '+data.mail+' · ',a)
+ }
+ }
+ }catch{
+ if(!live())return
+ text('health19','Drive · Chưa xác nhận kết nối')
+ if(admin)text('driveMsg','Chưa kiểm tra được Google Drive. Bấm Kiểm tra kết nối để xem chi tiết.')
+ }
+}
 async function driveRun(action){
+ const seq=++seq19
+ text('health19','Drive · Đang kết nối…')
  const msg=$('driveMsg'),buttons=[$('driveStart'),$('driveCheck')];buttons.forEach(b=>b.disabled=true);msg.replaceChildren('Đang kết nối…');
  try{
  if(location.origin!=='https://chamthitdt.com')throw Error('Mở https://chamthitdt.com để kết nối Drive.');
@@ -2327,10 +2583,10 @@ async function driveRun(action){
  driveReturn.delete('drive_code');driveReturn.delete('drive_state');
  if(!data.code)throw Error('Chưa cấp quyền Google Drive.')
  }
- const {mail,folder}=await driveCall(data);
+ const {mail,folder}=await driveCall(data);if(seq!==seq19)return;text('health19','✓ Drive đã kết nối');
  const a=el('a','Mở thư mục TDT_OMR');a.href='https://drive.google.com/drive/folders/'+encodeURIComponent(folder);a.target='_blank';a.rel='noopener noreferrer';
  msg.replaceChildren('Đã kết nối '+mail+' · ',a)
- }catch(e){msg.textContent=e.message}finally{buttons.forEach(b=>b.disabled=false)}
+ }catch(e){if(seq===seq19){msg.textContent=e.message;text('health19','Drive · Chưa xác nhận kết nối')}}finally{if(seq===seq19)buttons.forEach(b=>b.disabled=false)}
 }
 $('driveStart').onclick=()=>driveRun('start');$('driveCheck').onclick=()=>driveRun('check');
 
@@ -2413,10 +2669,8 @@ function pump09(){
  rpc93('detail',{hash:r.hash},s).then(d=>{
  if(epoch09!==epoch||s!==id93||r.rev!==d.rev)return
  const values=counts09(d,info93.keys.find(k=>k.code===d.code))
- values.history=(d.history||[]).map(e=>({by:e.by,at:e.at,value:{method:e.value?.method,old:e.value?.old,sbd:e.value?.sbd,code:e.value?.code,score:e.value?.score}}))
- tr.audit?.replaceChildren(audit09(values.history))
  cache09.set(key,values);cells.forEach((c,i)=>c.textContent=values[i])
- }).catch(()=>{if(tr.audit)tr.audit.textContent='Chưa tải được lịch sử';if(!r.ans)cells.forEach(c=>c.textContent='—')}).finally(()=>{active09--;pump09()})
+ }).catch(()=>{if(!r.ans)cells.forEach(c=>c.textContent='—')}).finally(()=>{active09--;pump09()})
  }
 }
 function toolbar09(tools,search,filter){
@@ -2504,14 +2758,9 @@ function draw09(shown){
  const paper=tr.insertCell();if(r.score!=null)paper.append(button93('Xem',()=>photo09(r,true)));else paper.textContent='—'
  const key=[s,r.hash,r.rev,info93.key_rev].join('/'),cells=[tr.insertCell(),tr.insertCell(),tr.insertCell()]
  cells.forEach((c,j)=>c.textContent=cache09.get(key)?.[j]??(r.score==null?'—':'…'))
- if(r.ans&&r.score!=null){const vals=counts09(r,info93.keys.find(k=>k.code===r.code));cells.forEach((cell,j)=>cell.textContent=vals[j])}if(!cache09.has(key)&&(r.rev>0||(!r.ans&&r.score!=null))){tr.job09={tr,r,cells,s,key,epoch09:epoch};observe09.observe(tr)}
+ if(r.ans&&r.score!=null){const vals=counts09(r,info93.keys.find(k=>k.code===r.code));cells.forEach((cell,j)=>cell.textContent=vals[j])}if(!cache09.has(key)&&(!r.ans&&r.score!=null)){tr.job09={tr,r,cells,s,key,epoch09:epoch};observe09.observe(tr)}
  tr.insertCell().textContent=r.dup?'—':scoreText911(r.score)
- const status=tr.insertCell();const issue=problem93(r)
- if(error07(r)){status.className='err';const btn=action(issue,()=>edit93(r.hash).catch(e=>note93(e.message)));btn.style='white-space:normal;text-align:left;color:#973600;background:#fff3d8;padding:5px 8px';status.append(btn)}
- else if(r.score==null)status.textContent='Chưa chấm'
- status.style.whiteSpace='pre-line';status.style.minWidth='240px'
- if(status.firstChild?.style)status.firstChild.style.whiteSpace='pre-line'
- if(r.rev>0){tr.audit=el('div');status.append(tr.audit);tr.audit.append(audit09(cache09.get(key)?.history))}
+ const status=tr.insertCell();status.style.minWidth='240px';errors21(status,r,true)
  const actions=tr.insertCell()
  if(info93.write){
  if(!error07(r))actions.append(button93(r.score==null?'Chấm':'Tính lại',()=>grade09([r],'one')))
