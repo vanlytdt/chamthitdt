@@ -1066,14 +1066,16 @@ function original25(scan){
  }
  return ''
 }
-async function prepare998(s,live,msg,whole=false){
+async function prepare998(s,live,msg,whole=false,hashes13){
  const owner=profile?.id,begin=performance.now()
  const rpc=items=>checked(client.rpc('tdt_scan998',{s,items}))
  const [info,rows]=await Promise.all([rpc93('info',{},s),rpc([])])
- const jobs=rows.slice(),total=jobs.length,ready=rows.length-total
+ const ids13=new Set(hashes13),selected=rows.filter(x=>ids13.has(x.hash))
+ const jobs=selected.filter(x=>x.ready!==true||x.whole!==whole),total=jobs.length,ready=selected.length-total,skip=[]
+ if(selected.length!==ids13.size)throw Error('Danh sách đã thay đổi. Bấm Tải lại.')
  const valid=()=>live()&&profile?.id===owner&&profile?.role==='admin'
  if(!valid())throw Error('Đã đổi môn hoặc tài khoản.')
- if(!total)return
+ if(!total)return skip
  const tpl=v01Templates[workData?.exam_subjects?.find(x=>x.id===s)?.form_choice]||(v01BatchSubject===s?v01Template:null)
  if(!tpl)throw Error('Mở môn và chọn mẫu phiếu trước khi chuẩn bị ảnh.')
  const n=v01Shape({rows:info.keys})
@@ -1116,10 +1118,10 @@ async function prepare998(s,live,msg,whole=false){
  check()
  const job=jobs[offset++]
  let item
- try{item=await render(job)}catch(e){throw Error('Không chuẩn bị được ảnh '+job.hash.slice(0,8)+' · '+e.message)}
+ try{item=await render(job)}catch(e){check();skip.push(job.hash);continue}
  size+=item.img.length;batch.push(item)
  }
- check();await rpc(batch)
+ check();if(batch.length)await rpc(batch)
  done+=batch.length
  if(valid())report()
  }
@@ -1128,8 +1130,8 @@ async function prepare998(s,live,msg,whole=false){
  report()
  await Promise.all(Array.from({length:Math.min(lanes,total)},run))
  check()
- if(done!==total)throw Error('Chưa đủ ảnh. Hãy thử lại để tiếp tục.')
- msg.textContent='Đã lưu đủ ảnh. Đang xác nhận công bố…'
+ if(done+skip.length!==total)throw Error('Chưa đủ ảnh. Hãy thử lại để tiếp tục.')
+ msg.textContent='Đã lưu '+done+' ảnh · Bỏ qua '+skip.length+' ảnh lỗi.';return skip
 }
 async function image998(subject,digest,probe=false){
  const ep26=epoch
@@ -2234,16 +2236,16 @@ async function pub99(parent,sid,team=false){
  const live=()=>card.isConnected&&(team?id93===sid:workspaceSubject===sid)&&profile?.role==='admin'
  const rpc=(cmd,arg={})=>checked(client.rpc('tdt_publish99',{s:sid,cmd,arg}))
  async function draw(){
- card.replaceChildren(el('h2','Công bố điểm'),el('p','Đang kiểm tra dữ liệu Chấm chung…'))
+ card.replaceChildren(el('h2','Công bố điểm · CB1'),el('p','Đang kiểm tra dữ liệu Chấm chung…'))
  try{
  const st=await rpc('status')
  if(!live())return
  const pub=!!st.published,locked=!!st.closed
- const heading=el('h2','Công bố điểm'),state=el('strong',pub?'Đã khóa · Đã công bố':locked?'Đã khóa · Chưa công bố':'Chưa khóa · Chưa công bố')
+ const heading=el('h2','Công bố điểm · CB1'),state=el('strong',pub?'Đã khóa · Đã công bố':locked?'Đã khóa · Chưa công bố':'Chưa khóa · Chưa công bố')
  state.style='display:inline-block;padding:8px 13px;border-radius:8px;background:'+(pub?'#dcf7e7;color:#105c37':'#fff1cb;color:#7d510c')
  card.replaceChildren(heading,el('p',st.title),state)
  const metrics=el('div',undefined,'metrics99')
- for(const [label,value] of [['Đã nhận',st.count],['Chưa chấm',st.pending],['SBD trùng',st.duplicates],['Lỗi SBD / mã đề',st.invalid]]){
+ for(const [label,value] of [['Đã nhận',st.count],['Đủ điều kiện',st.ready13??'—'],['Chưa chấm',st.pending],['SBD trùng',st.duplicates],['Lỗi SBD / mã đề',st.invalid]]){
  const cell=el('div');cell.append(el('small',label),el('strong',value));metrics.append(cell)
  }
  card.append(metrics)
@@ -2285,10 +2287,12 @@ async function pub99(parent,sid,team=false){
  if(JSON.stringify(fresh.snapshot)!==JSON.stringify(st.snapshot)||fresh.missing914!==st.missing914||!!fresh.published!==pub){
  warn16('Dữ liệu đã thay đổi. Bấm Tải lại trước khi tiếp tục.');return
  }
- const question=pub?'Ngừng tra cứu điểm và bài thi của môn này? Bài vẫn khóa và điểm được giữ nguyên.':'Công bố '+st.count+' bài của '+st.title+'? '+(locked?'':'Bài sẽ bị khóa. ')+'Bất kỳ ai biết SBD đều có thể xem điểm'+(view.checked?', câu trả lời và đáp án chuẩn.':'.')
+ const question=pub?'Ngừng tra cứu điểm và bài thi của môn này? Bài vẫn khóa và điểm được giữ nguyên.':'Công bố '+st.ready13+'/'+st.count+' bài. Bỏ qua '+(st.count-st.ready13)+' bài. Môn '+st.title+'? '+(locked?'':'Bài sẽ bị khóa. ')+'Bất kỳ ai biết SBD đều có thể xem điểm'+(view.checked?', câu trả lời và đáp án chuẩn.':'.')
  if(!confirm(question+(!pub&&st.missing914?' Có '+st.missing914+' bài thiếu điểm thành phần. Tổng chỉ cộng các điểm đã có.':'')+(!pub&&scan.checked?(whole.checked?' Xác nhận công khai TOÀN BỘ ảnh gốc và ảnh đã chấm có thông tin cá nhân cho bất kỳ ai biết SBD?':' Công khai theo SBD cả ảnh gốc và ảnh đã chấm của vùng trả lời.'):'')+(!pub?' Xác nhận biên bản có đúng '+expected.value+' bài?':'')))return
- if(!pub&&scan.checked)await prepare998(sid,live,msg,whole.checked)
- await rpc(pub?'withdraw':'publish',{snapshot:st.snapshot,expected:Number(expected.value),allow:view.checked,scan:scan.checked,whole:whole.checked,ack:whole.checked?"full-scan":null})
+ const skip13=(!pub&&scan.checked)?await prepare998(sid,live,msg,whole.checked,st.hashes13):[]
+ if(!live())return
+ if(skip13.length&&!confirm('Có '+skip13.length+' ảnh lỗi ('+skip13.slice(0,5).map(h=>h.slice(0,8)).join(', ')+'). Vẫn công bố điểm các bài này, không kèm ảnh?'))return
+ await rpc(pub?'withdraw':'publish',{ready13:st.ready13,skip13,snapshot:st.snapshot,expected:Number(expected.value),allow:view.checked,scan:scan.checked,whole:whole.checked,ack:whole.checked?"full-scan":null})
  if(!live())return
  if(team){await load93();note93(pub?'Đã hủy công bố. Bài thi vẫn khóa.':'Đã công bố điểm.')}else await draw()
  }catch(e){if(live())warn16((pub?'Lỗi khi hủy công bố':'Lỗi khi công bố')+' · '+st.title+'\n'+(e.message||String(e))+'\nBấm Tải lại để kiểm tra trạng thái.')}finally{card.inert=false}
@@ -2300,14 +2304,13 @@ async function pub99(parent,sid,team=false){
  if(!state.partial16)problems.push('Cần chạy 24_Xoa_va_Cong_bo.sql trong Supabase rồi bấm Tải lại.')
  if(state.draft)problems.push('Thang điểm còn ở bản nháp. Hãy áp dụng hoặc bỏ nháp.')
  if(!state.count)problems.push('Chưa có bài trên máy chủ.')
- if(state.pending)problems.push(state.pending+' bài chưa chấm.')
- if(state.duplicates)problems.push(state.duplicates+' phiếu trùng SBD.')
- if(state.invalid)problems.push(state.invalid+' lỗi SBD, mã đề hoặc thang điểm.')
+ if(!Number.isInteger(state.ready13))problems.push('Cần chạy Cong_bo_V015.sql trong Supabase.')
+ else if(!state.ready13)problems.push('Chưa có bài có điểm và đủ điều kiện công bố.')
  if(state.closed&&state.expected!==state.count)problems.push('Số bài đã khóa khác số bài trên máy chủ.')
  }
  msg.className=problems.length?'warn':''
  msg.setAttribute('role','alert')
- msg.textContent=state.published?'Đã công bố lúc '+new Date(state.published).toLocaleString('vi-VN'):problems.join(' ')
+ msg.textContent=state.published?'Đã công bố lúc '+new Date(state.published).toLocaleString('vi-VN'):(problems.join(' ')||('Đủ điều kiện '+state.ready13+'/'+state.count+' bài. Bỏ qua '+(state.count-state.ready13)+' bài chưa có điểm, trùng SBD hoặc dữ liệu sai. Sau khi khóa, cần hủy công bố và mở khóa để chấm tiếp.'))
  return problems
  }
  expected.oninput=()=>check();check()
@@ -2320,7 +2323,7 @@ async function pub99(parent,sid,team=false){
  });bar.append(reopen)}
  card.append(el('p',st.mixed?(st.missing914&&st.partial16?st.missing914+' bài thiếu điểm thành phần. Tổng chỉ cộng các điểm đã có. Ô thiếu hiển thị —.':'Công bố điểm tổng gồm các thành phần đã lưu.'):'Công bố điểm trắc nghiệm. Nếu môn có tự luận hoặc nói, hãy cộng điểm trước.'),opt,scanOpt,wholeLabel,privacy,bar,msg)
  if(st.log.length){const log=el('details');log.append(el('summary','Lịch sử công bố'));for(const x of st.log)log.append(el('p',[new Date(x.stamp).toLocaleString('vi-VN'),x.actor,x.event].join(' · ')));card.append(log)}
- }catch(e){if(live())card.replaceChildren(el('h2','Công bố điểm'),el('p',e.message,'warn'),action('Tải lại',draw))}
+ }catch(e){if(live())card.replaceChildren(el('h2','Công bố điểm · CB1'),el('p',e.message,'warn'),action('Tải lại',draw))}
  }
  await draw()
 }
