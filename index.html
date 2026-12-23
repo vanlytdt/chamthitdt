@@ -157,7 +157,7 @@
 <label hidden><input type="checkbox" id="auto92" checked> Tự động đồng bộ</label>
 <button type="button" id="send92" hidden>Đồng bộ ngay</button>  <button type="button" class="secondary" id="list92" hidden>Xem bản ban đầu</button>
 <p role="status" id="msg92"></p><div style="max-height:320px;overflow:auto" id="items92"></div><div id="photo92"></div></fieldset><p id="v01PilotCount"></p><div id="v01PilotTable" class="scroll"></div><div id="v01Review"></div></section><div id="paperSummary" class="paperSummary"></div><p id="paperNotice" role="status" class="muted"></p><p id="paperCount" class="muted"></p><div id="paperTable" class="scroll"></div></section><section class="card" id="notReady" hidden><h2 id="notReadyTitle"></h2><p id="v01Placeholder">Chức năng trực tuyến này chưa được tích hợp. Không sử dụng dữ liệu thật ở giai đoạn thử nghiệm.</p><div id="v01Feature"></div></section>
-<section id="catalog" class="card" hidden><h2>Quản lý kỳ thi, môn và phòng thi</h2><p class="muted">Dữ liệu lưu tập trung trên Supabase. Chỉ Admin quản lý danh mục. Xóa kỳ thi sẽ xóa vĩnh viễn cả dữ liệu và ảnh Drive liên quan.</p><nav id="catNav" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button type="button" data-kind="exam">Kỳ thi</button><button type="button" data-kind="subject">Môn học</button><button type="button" data-kind="exam_subject">Gán môn vào kỳ thi</button><button type="button" data-kind="room">Phòng thi</button></nav><label for="catKind" id="catKindLabel">Danh mục</label><select id="catKind"><option value="exam">Kỳ thi</option><option value="subject">Môn thi</option><option value="exam_subject">Môn theo kỳ thi / khối</option><option value="room">Phòng thi</option></select><form id="catForm"><div id="catFields"></div><div class="row" style="margin-top:12px"><button id="catSave">Lưu vào Supabase</button><button type="button" id="catReset" class="secondary">Tạo mới / Hủy sửa</button></div></form><div id="catExtra"></div><p id="catMsg" role="status"></p><div id="catList" class="scroll"></div></section><section id="roster" class="card" hidden><h2>Danh sách thí sinh</h2><p id="rosterScope" class="muted"></p><p class="warn">Chỉ dùng dữ liệu giả lập trước khi nghiệm thu. Mẫu 7 cột không có mã học sinh ổn định: không tự gộp hồ sơ giữa các kỳ thi; Admin cần xác minh và liên kết tài khoản riêng.</p><label>Khối</label><select id="rosterGrade"></select><select id="rosterSubject" hidden></select><div id="rosterImportArea"><label>Chế độ số báo danh</label><select id="sbdMode"><option value="original">Giữ nguyên theo file</option><option value="generated">Tự tạo: mã trường + khối + số thứ tự</option></select><div id="sbdOptions" class="row" hidden><div><label>Mã trường</label><input id="sbdPrefix" value="163" inputmode="numeric"></div><div><label>Số chữ số thứ tự</label><input id="sbdDigits" type="number" min="1" max="8" value="3"></div><div><label>Bắt đầu từ</label><input id="sbdStart" type="number" min="1" value="1"></div></div><p id="sbdExample" class="muted"></p><label>File Excel hoặc CSV (7 cột)</label><input type="file" id="rosterFile" accept=".xlsx,.csv"><button type="button" id="rosterSample" class="secondary">Tải Excel mẫu</button> <button type="button" id="rosterPreview">Xem trước</button> <button type="button" id="rosterSave" disabled>Lưu danh sách toàn khối</button><div id="rosterTable" class="scroll"></div></div><p id="rosterMsg" role="status"></p><h3>Danh sách đã lưu</h3><div class="row"><div><label>Tìm họ tên / SBD / lớp</label><input id="rosterSearch"></div><div><label>Phòng thi</label><select id="rosterFilterRoom"><option value="">Tất cả phòng</option></select></div></div><p id="rosterCount"></p><div id="rosterSaved" class="scroll"></div></section><section id="staff" hidden><div class="card"><h2>Thống kê kỳ thi</h2><label for="subject">Kỳ thi / Khối / Môn</label><select id="subject"></select><label for="room">Phòng thi</label><select id="room"></select><p id="reportMsg" class="muted"></p><div id="tiles" class="grid"></div></div><div class="card"><h2>Kiểm tra lỗi theo nhóm</h2><div id="errors" class="scroll"></div></div><div class="card"><h2>Thống kê điểm</h2><div id="scores" class="grid"></div><div id="distribution" class="scroll"></div></div></section><section id="admin" hidden class="card"><h2>Tài khoản hệ thống</h2><div id="accounts" class="scroll"></div><p class="muted">Tạo tài khoản giáo viên và phân công tại Kỳ thi → Phân công chấm.</p></section><section id="student" hidden class="card"><h2>Kết quả cá nhân đã công bố</h2><div id="published" class="scroll"></div></section><section id="legacy" hidden class="card"><h2>Công cụ OMR V1.3.1 (cục bộ)</h2><p class="warn">Chỉ dùng ảnh giả lập hoặc đã ẩn danh. Không lưu đám mây; dữ liệu phiên có thể mất khi đóng. Chức năng tra cứu cũ là minh họa, không phải điểm thật.</p><button id="openLegacy">Mở công cụ thử nghiệm</button><button id="closeLegacy" class="secondary" hidden>Đóng công cụ</button><div id="frameHost"></div></section></section></main><footer>© <span id="year"></span> – Bản quyền thuộc Trường THPT Tôn Đức Thắng · V3.1<br>Liên hệ hỗ trợ: Thầy Lê Văn Lý · <a href="tel:0989626046">0989 626 046</a> · <a href="https://zalo.me/0989626046" rel="noopener noreferrer">Zalo</a><br>Chấm chung trên máy chủ</footer><dialog id="subjectEdit"><form id="subjectEditForm"><h2>Chỉnh sửa môn thi</h2><label for="editSubjectName">Tên môn thi</label><input id="editSubjectName" maxlength="200" required><label for="editSubjectMode">Hình thức thi</label><select id="editSubjectMode"><option value="omr">Trắc nghiệm</option><option value="essay">Tự luận</option></select><div id="editOMR"><label for="editSubjectTemplate">Mẫu phiếu</label><select id="editSubjectTemplate"><option value="">Chưa chọn mẫu</option><option value="thpt4">THPT 40NLC – 8ĐS – 6TLN (8 SBD, 4 mã đề)</option><option value="thpt3" disabled>THPT – 3 ô mã đề (cũ)</option><option value="tnmaker">TNMaker 2025 – 4 ô mã đề</option><option value="qm" disabled>QM (cũ)</option><option value="custom" disabled>Tùy chỉnh (cũ)</option></select><label for="editSubjectScoring">Chấm điểm theo</label><select id="editSubjectScoring"><option value="advanced">Thiết lập điểm nâng cao</option><option value="equal">Chia đều điểm</option><option value="thpt">Cấu trúc tốt nghiệp THPT</option></select><p class="muted">Lựa chọn cấu hình dự kiến; chưa liên kết bộ nhận dạng và tính điểm trực tuyến.</p></div><p id="editSubjectMsg" role="status"></p><div class="editActions"><button type="button" class="secondary" id="editSubjectClose">Đóng</button><button type="submit" id="editSubjectSave">Lưu chỉnh sửa</button></div></form></dialog><script>
+<section id="catalog" class="card" hidden><h2>Quản lý kỳ thi, môn và phòng thi</h2><p class="muted">Dữ liệu lưu tập trung trên Supabase. Chỉ Admin quản lý danh mục. Xóa kỳ thi sẽ xóa vĩnh viễn cả dữ liệu và ảnh Drive liên quan.</p><nav id="catNav" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button type="button" data-kind="exam">Kỳ thi</button><button type="button" data-kind="subject">Môn học</button><button type="button" data-kind="exam_subject">Gán môn vào kỳ thi</button><button type="button" data-kind="room">Phòng thi</button></nav><label for="catKind" id="catKindLabel">Danh mục</label><select id="catKind"><option value="exam">Kỳ thi</option><option value="subject">Môn thi</option><option value="exam_subject">Môn theo kỳ thi / khối</option><option value="room">Phòng thi</option></select><form id="catForm"><div id="catFields"></div><div class="row" style="margin-top:12px"><button id="catSave">Lưu vào Supabase</button><button type="button" id="catReset" class="secondary">Tạo mới / Hủy sửa</button></div></form><div id="catExtra"></div><p id="catMsg" role="status"></p><div id="catList" class="scroll"></div></section><section id="roster" class="card" hidden><h2>Danh sách thí sinh</h2><p id="rosterScope" class="muted"></p><p class="warn">Chỉ dùng dữ liệu giả lập trước khi nghiệm thu. Mẫu 7 cột không có mã học sinh ổn định: không tự gộp hồ sơ giữa các kỳ thi; Admin cần xác minh và liên kết tài khoản riêng.</p><label>Khối</label><select id="rosterGrade"></select><select id="rosterSubject" hidden></select><div id="rosterImportArea"><label>Chế độ số báo danh</label><select id="sbdMode"><option value="original">Giữ nguyên theo file</option><option value="generated">Tự tạo: mã trường + khối + số thứ tự</option></select><div id="sbdOptions" class="row" hidden><div><label>Mã trường</label><input id="sbdPrefix" value="163" inputmode="numeric"></div><div><label>Số chữ số thứ tự</label><input id="sbdDigits" type="number" min="1" max="8" value="3"></div><div><label>Bắt đầu từ</label><input id="sbdStart" type="number" min="1" value="1"></div></div><p id="sbdExample" class="muted"></p><label>File Excel hoặc CSV (7 cột)</label><input type="file" id="rosterFile" accept=".xlsx,.csv"><button type="button" id="rosterSample" class="secondary">Tải Excel mẫu</button> <button type="button" id="rosterPreview">Xem trước</button> <button type="button" id="rosterSave" disabled>Lưu danh sách toàn khối</button><div id="rosterTable" class="scroll"></div></div><p id="rosterMsg" role="status"></p><h3>Danh sách đã lưu</h3><div class="row"><div><label>Tìm họ tên / SBD / lớp</label><input id="rosterSearch"></div><div><label>Phòng thi</label><select id="rosterFilterRoom"><option value="">Tất cả phòng</option></select></div></div><p id="rosterCount"></p><div id="rosterSaved" class="scroll"></div></section><section id="staff" hidden><div class="card"><h2>Thống kê kỳ thi</h2><label for="subject">Kỳ thi / Khối / Môn</label><select id="subject"></select><label for="room">Phòng thi</label><select id="room"></select><p id="reportMsg" class="muted"></p><div id="tiles" class="grid"></div></div><div class="card"><h2>Kiểm tra lỗi theo nhóm</h2><div id="errors" class="scroll"></div></div><div class="card"><h2>Thống kê điểm</h2><div id="scores" class="grid"></div><div id="distribution" class="scroll"></div></div></section><section id="admin" hidden class="card"><h2>Tài khoản hệ thống</h2><div id="accounts" class="scroll"></div><p class="muted">Tạo tài khoản giáo viên và phân công tại Kỳ thi → Phân công chấm.</p></section><section id="student" hidden class="card"><h2>Kết quả cá nhân đã công bố</h2><div id="published" class="scroll"></div></section><section id="legacy" hidden class="card"><h2>Công cụ OMR V1.3.1 (cục bộ)</h2><p class="warn">Chỉ dùng ảnh giả lập hoặc đã ẩn danh. Không lưu đám mây; dữ liệu phiên có thể mất khi đóng. Chức năng tra cứu cũ là minh họa, không phải điểm thật.</p><button id="openLegacy">Mở công cụ thử nghiệm</button><button id="closeLegacy" class="secondary" hidden>Đóng công cụ</button><div id="frameHost"></div></section></section></main><footer>© <span id="year"></span> – Bản quyền thuộc Trường THPT Tôn Đức Thắng · V3.4<br>Liên hệ hỗ trợ: Thầy Lê Văn Lý · <a href="tel:0989626046">0989 626 046</a> · <a href="https://zalo.me/0989626046" rel="noopener noreferrer">Zalo</a><br>Chấm chung trên máy chủ</footer><dialog id="subjectEdit"><form id="subjectEditForm"><h2>Chỉnh sửa môn thi</h2><label for="editSubjectName">Tên môn thi</label><input id="editSubjectName" maxlength="200" required><label for="editSubjectMode">Hình thức thi</label><select id="editSubjectMode"><option value="omr">Trắc nghiệm</option><option value="essay">Tự luận</option></select><div id="editOMR"><label for="editSubjectTemplate">Mẫu phiếu</label><select id="editSubjectTemplate"><option value="">Chưa chọn mẫu</option><option value="thpt4">THPT 40NLC – 8ĐS – 6TLN (8 SBD, 4 mã đề)</option><option value="thpt3" disabled>THPT – 3 ô mã đề (cũ)</option><option value="tnmaker">TNMaker 2025 – 4 ô mã đề</option><option value="qm" disabled>QM (cũ)</option><option value="custom" disabled>Tùy chỉnh (cũ)</option></select><label for="editSubjectScoring">Chấm điểm theo</label><select id="editSubjectScoring"><option value="advanced">Thiết lập điểm nâng cao</option><option value="equal">Chia đều điểm</option><option value="thpt">Cấu trúc tốt nghiệp THPT</option></select><p class="muted">Lựa chọn cấu hình dự kiến; chưa liên kết bộ nhận dạng và tính điểm trực tuyến.</p></div><p id="editSubjectMsg" role="status"></p><div class="editActions"><button type="button" class="secondary" id="editSubjectClose">Đóng</button><button type="submit" id="editSubjectSave">Lưu chỉnh sửa</button></div></form></dialog><script>
 'use strict';const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();
 const URL_PROJECT='https://bjibresjuprqbqtnurvh.supabase.co', PUBLIC_KEY='sb_publishable_aRHg5bKTnLwlNNqwNYP1Ow_b3_0kV-K';
 const combined27='Chấm và nhập điểm thành phần'
@@ -1145,7 +1145,15 @@ function original25(scan){
 async function prepare998(s,live,msg,whole=false,hashes13){
  const owner=profile?.id,begin=performance.now()
  const rpc=items=>checked(client.rpc('tdt_scan998',{s,items}))
- const [info,rows]=await Promise.all([rpc93('info',{},s),rpc([])])
+ const rows=[],info={}
+ for(let i=0;i<hashes13.length;i+=25){
+ if(!live())throw Error('Đã đổi môn.')
+ const ids=hashes13.slice(i,i+25)
+ msg.textContent='Đọc thông tin ảnh '+(i+1)+'–'+(i+ids.length)+' / '+hashes13.length
+ const part=await checked(client.rpc('tdt_page33',{s,ids,first33:i===0}))
+ if(i===0)info.keys=part.keys
+ rows.push(...part.rows)
+ }
  const ids13=new Set(hashes13),selected=rows.filter(x=>ids13.has(x.hash))
  const jobs=selected.filter(x=>x.ready!==true||x.whole!==whole),total=jobs.length,ready=selected.length-total,skip=[]
  if(selected.length!==ids13.size)throw Error('Danh sách đã thay đổi. Bấm Tải lại.')
@@ -1156,7 +1164,7 @@ async function prepare998(s,live,msg,whole=false,hashes13){
  if(!tpl)throw Error('Mở môn và chọn mẫu phiếu trước khi chuẩn bị ảnh.')
  const n=v01Shape({rows:info.keys})
  let done=0,offset=0,failure=null
- const lanes=navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4?2:3
+ const lanes=1
  const check=()=>{if(failure)throw failure;if(!valid())throw Error('Đã đổi môn hoặc tài khoản.')}
  function report(){
  const seconds=done>=5?Math.ceil((performance.now()-begin)/1000*(total-done)/done):0
@@ -1190,14 +1198,17 @@ async function prepare998(s,live,msg,whole=false,hashes13){
  while(offset<total){
  check()
  const batch=[];let size=0
- while(offset<total&&batch.length<5&&size<650000){
+ while(offset<total&&batch.length<1&&size<650000){
  check()
  const job=jobs[offset++]
  let item
  try{item=await render(job)}catch(e){check();skip.push(job.hash);continue}
  size+=item.img.length;batch.push(item)
  }
- check();if(batch.length)await rpc(batch)
+ check();if(batch.length){
+ msg.textContent='Ghi ảnh '+(done+1)+' / '+total+' · '+batch[0].hash.slice(0,8)
+ await rpc(batch)
+ }
  done+=batch.length
  if(valid())report()
  }
@@ -2422,14 +2433,17 @@ async function pub99(parent,sid,team=false){
  const card=el('section',undefined,'card pub99')
  parent.append(card)
  const live=()=>card.isConnected&&(team?id93===sid:workspaceSubject===sid)&&profile?.role==='admin'
- const rpc=(cmd,arg={})=>checked(client.rpc('tdt_publish99',{s:sid,cmd,arg}))
+ const rpc=async(cmd,arg={})=>{
+ try{return await checked(client.rpc('tdt_publish99',{s:sid,cmd,arg}))}
+ catch(e){throw Error(({status:'Đọc trạng thái',publish:'Chốt và công bố',withdraw:'Hủy công bố'})[cmd]+' · '+e.message)}
+ }
  async function draw(){
- card.replaceChildren(el('h2','Công bố điểm · CB1'),el('p','Đang kiểm tra dữ liệu Chấm chung…'))
+ card.replaceChildren(el('h2','Công bố điểm · V3.3'),el('p','Đang kiểm tra dữ liệu Chấm chung…'))
  try{
  const st=await rpc('status')
  if(!live())return
  const pub=!!st.published,locked=!!st.closed
- const heading=el('h2','Công bố điểm · CB1'),state=el('strong',pub?'Đã khóa · Đã công bố':locked?'Đã khóa · Chưa công bố':'Chưa khóa · Chưa công bố')
+ const heading=el('h2','Công bố điểm · V3.3'),state=el('strong',pub?'Đã khóa · Đã công bố':locked?'Đã khóa · Chưa công bố':'Chưa khóa · Chưa công bố')
  state.style='display:inline-block;padding:8px 13px;border-radius:8px;background:'+(pub?'#dcf7e7;color:#105c37':'#fff1cb;color:#7d510c')
  card.replaceChildren(heading,el('p',st.title),state)
  const metrics=el('div',undefined,'metrics99')
@@ -2477,7 +2491,11 @@ async function pub99(parent,sid,team=false){
  }
  const question=pub?'Ngừng tra cứu điểm và bài thi của môn này? Bài vẫn khóa và điểm được giữ nguyên.':'Công bố '+st.ready13+'/'+st.count+' phiếu và '+(st.manualCount||0)+' điểm TN thủ công. Bỏ qua '+(st.count-st.ready13)+' bài. Môn '+st.title+'? '+(locked?'':'Bài sẽ bị khóa. ')+'Bất kỳ ai biết SBD đều có thể xem điểm'+(view.checked?', câu trả lời và đáp án chuẩn.':'.')
  if(!confirm(question+(!pub&&st.missing914?' Có '+st.missing914+' bài thiếu điểm thành phần. Tổng chỉ cộng các điểm đã có.':'')+(!pub&&scan.checked?(whole.checked?' Xác nhận công khai TOÀN BỘ ảnh gốc và ảnh đã chấm có thông tin cá nhân cho bất kỳ ai biết SBD?':' Công khai theo SBD cả ảnh gốc và ảnh đã chấm của vùng trả lời.'):'')+(!pub?' Xác nhận biên bản có đúng '+expected.value+' bài?':'')))return
- const skip13=(!pub&&scan.checked&&st.ready13)?await prepare998(sid,live,msg,whole.checked,st.hashes13):[]
+ let skip13=[]
+ if(!pub&&scan.checked&&st.ready13){
+ try{skip13=await prepare998(sid,live,msg,whole.checked,st.hashes13)}
+ catch(e){throw Error('Chuẩn bị ảnh · '+msg.textContent+' · '+e.message)}
+ }
  if(!live())return
  if(skip13.length&&!confirm('Có '+skip13.length+' ảnh lỗi ('+skip13.slice(0,5).map(h=>h.slice(0,8)).join(', ')+'). Vẫn công bố điểm các bài này, không kèm ảnh?'))return
  await rpc(pub?'withdraw':'publish',{ready13:st.ready13,skip13,snapshot:st.snapshot,expected:Number(expected.value),allow:view.checked,scan:scan.checked,whole:whole.checked,ack:whole.checked?"full-scan":null})
@@ -2511,7 +2529,7 @@ async function pub99(parent,sid,team=false){
  });bar.append(reopen)}
  card.append(el('p',st.mixed?(st.missing914&&st.partial16?st.missing914+' bài thiếu điểm thành phần. Tổng chỉ cộng các điểm đã có. Ô thiếu hiển thị —.':'Công bố điểm tổng gồm các thành phần đã lưu.'):'Công bố điểm trắc nghiệm. Nếu môn có tự luận hoặc nói, hãy cộng điểm trước.'),opt,scanOpt,wholeLabel,privacy,bar,msg)
  if(st.log.length){const log=el('details');log.append(el('summary','Lịch sử công bố'));for(const x of st.log)log.append(el('p',[new Date(x.stamp).toLocaleString('vi-VN'),x.actor,x.event].join(' · ')));card.append(log)}
- }catch(e){if(live())card.replaceChildren(el('h2','Công bố điểm · CB1'),el('p',e.message,'warn'),action('Tải lại',draw))}
+ }catch(e){if(live())card.replaceChildren(el('h2','Công bố điểm · V3.3'),el('p',e.message,'warn'),action('Tải lại',draw))}
  }
  await draw()
 }
@@ -3314,7 +3332,7 @@ const required=(r.issues||[]).some(e=>e===tag||e.startsWith(tag+' '));
 if(required)row.style.background='#fff1d6';
 const readout=el('span'),actions=row.insertCell();
 input.hidden=true;cell.append(readout,input);
-const f={part,i,j,key,input,tag,required,choice:'',readout};cells.push(f);
+const f={part,i,j,key,input,tag,required,actions,prior34:input.value,choice:'',readout};cells.push(f);
 if(info93.write&&needsReview85(f)){
  controls84(f,actions)
  if(required&&part===3){
@@ -3330,6 +3348,24 @@ input.oninput=()=>{if(part===2&&input.value.toUpperCase()==='D')input.value='Đ'
  message.className='err'
  left.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();scale(zoom+(e.deltaY<0?25:-25))}},{passive:false})
  if(info93.write){
+ if(info93.owner&&profile?.role==='admin'){
+ const unlock34=button93('Mở khóa sửa HS tô',async()=>{
+ if(n!==ticket93||!info93.write||!info93.owner||profile?.role!=='admin')return
+ for(const f of cells){
+ if(f.actions.childElementCount)continue
+ controls84(f,f.actions)
+ f.actions.append(action('Hoàn tác',()=>{
+ f.choice='';f.input.hidden=true;f.input.value=f.prior34
+ f.actions.querySelectorAll('button').forEach(b=>b.hidden=false)
+ const note=f.actions.querySelector('div + div');if(note)note.textContent=''
+ update()
+ }))
+ }
+ unlock34.replaceWith(el('strong','Đang sửa HS tô'))
+ update()
+ })
+ rightControls.insertBefore(unlock34,rightControls.lastElementChild)
+ }
  const save=button93('Lưu và tính lại điểm',async()=>{
  if(n!==ticket93)return
  const ans={p1:[],p2:[],p3:[]},id=sbd.value.trim()
@@ -3341,7 +3377,9 @@ input.oninput=()=>{if(part===2&&input.value.toUpperCase()==='D')input.value='Đ'
  f.readout.parentElement.scrollIntoView({block:'center'});return alert(f.tag+' · Chọn Sửa và nhập đáp án hợp lệ hoặc '+(f.required?'Không cho điểm.':'Giữ trống.'))}
  if(f.j==null)ans['p'+f.part][f.i]=v;else (ans.p2[f.i]??=[])[f.j]=v
  }
- if(!confirm(duplicateWarning(id)+info93.roster[id].name+' · '+id+' · Mã đề '+code.value+'\nĐã đối chiếu toàn bộ thông tin và đáp án trên phiếu?'))return
+ const diff34=cells.filter(f=>value84(f)!==f.prior34).map(f=>f.tag+' · '+(f.prior34||'Trống')+' → '+(value84(f)||'Trống'))
+ const summary34=diff34.length?'HS tô · '+diff34.length+' thay đổi\n'+diff34.join('\n')+'\n':''
+ if(!confirm(summary34+duplicateWarning(id)+info93.roster[id].name+' · '+id+' · Mã đề '+code.value+'\nĐã đối chiếu toàn bộ thông tin và đáp án trên phiếu?'))return
  try{
  await rpc93('save',{hash,key_rev:info93.key_rev,rev:r.rev,sbd:id,code:code.value,ans},sid)
  if(n!==ticket93)return
